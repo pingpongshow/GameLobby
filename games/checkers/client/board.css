@@ -1,0 +1,46 @@
+/* Checkers: maple and walnut board, charcoal and ivory pieces. */
+.ck { display: grid; gap: 10px; }
+.ck-players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ck-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.ck-player.turn { box-shadow: 0 0 0 2px #c9a227; }
+.ck-chip { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid #0003; }
+.ck-chip.dark { background: #2e2b30; }
+.ck-chip.light { background: #f3ede1; }
+.ck-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ck-pname i { font-weight: 400; color: var(--muted); }
+.ck-pname .off { color: #b4442a; }
+.ck-count { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ck-status { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.ck-msg { flex: 1; }
+.ck-wrap { width: min(100%, 70vh, 640px); margin: 0 auto; padding: 10px; border-radius: 14px;
+  background: linear-gradient(135deg, #6b4127, #4a2c1a); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.ck-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ck-sq.l rect { fill: #ecd9b0; }
+.ck-sq.d rect { fill: #8a5a3b; }
+.ck-sq.d.last rect { fill: #a5743f; }
+.ck-sq.next { cursor: pointer; }
+.ck-sq.next rect { fill: #6f8f4e; }
+.ck-dot { fill: #f6e7b0; opacity: .9; pointer-events: none; }
+.ck-trail { fill: none; stroke: #f6d56a; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 14; opacity: .9; pointer-events: none; }
+.ck-taken path { stroke: #e2584a; stroke-width: 7; stroke-linecap: round; pointer-events: none; }
+.ck-piece { transition: transform .2s ease-in-out; }
+.ck-piece .ck-ring { fill: transparent; }
+.ck-piece.dark .ck-base { fill: #1f1d21; }
+.ck-piece.dark .ck-top { fill: #3a363c; stroke: #55505a; stroke-width: 3; }
+.ck-piece.light .ck-base { fill: #cfc5b2; }
+.ck-piece.light .ck-top { fill: #f6f1e7; stroke: #d9cfbd; stroke-width: 3; }
+.ck-crown { fill: #e0b13c; stroke: #8a6a18; stroke-width: 2; }
+.ck-piece.can { cursor: pointer; }
+.ck-piece.can .ck-ring { fill: rgba(246, 213, 106, .45); }
+.ck-piece.sel .ck-ring { fill: rgba(246, 213, 106, .9); }
+.ck-piece.taken { opacity: .35; }
+
+/* Animation frames */
+.ck-piece > * { transform-box: fill-box; transform-origin: center; }
+.ck-piece.pop > * { animation: ck-pop .38s ease-in forwards; }
+@keyframes ck-pop { 0% { transform: scale(1); opacity: 1; } 35% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(.2); opacity: 0; } }
+.ck-piece.crowned .ck-crown { animation: ck-crown .45s cubic-bezier(.3, 1.6, .5, 1); }
+.ck-piece.crowned .ck-ring { animation: ck-glow .45s ease-out; }
+@keyframes ck-crown { 0% { transform: translateY(-30px) scale(.2); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes ck-glow { 0% { fill: rgba(246, 213, 106, .95); } 100% { fill: transparent; } }
+@media (prefers-reduced-motion: reduce) { .ck-piece, .ck-piece > * { transition: none !important; animation: none !important; } }

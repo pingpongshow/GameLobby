@@ -1,0 +1,16 @@
+@import url('/games/_lib/cards.css');
+.ce-mid { display: grid; grid-template-columns: auto auto; gap: 14px; justify-items: center; align-items: center; --cw: clamp(50px, 9vw, 70px); }
+.ce-mid .tt-info { grid-column: span 2; }
+.ce-mid .pc { --cw: clamp(50px, 9vw, 70px); }
+.ce-stock { position: relative; background: none; border: 2px dashed rgba(255,255,255,.3); border-radius: 10px; padding: 0; width: calc(var(--cw) + 4px); height: calc(var(--cw) * 1.4 + 4px); cursor: pointer; color: #fff; }
+.ce-stock:disabled { cursor: default; }
+.ce-stock:not(:disabled) { box-shadow: 0 0 0 3px #f2c94c; }
+.ce-stock > span:last-child { position: absolute; right: 4px; bottom: 2px; font: 700 12px system-ui, sans-serif; text-shadow: 0 1px 2px #000; }
+.ce-empty { font-size: .8rem; opacity: .7; }
+.ce-pile { position: relative; }
+.ce-suit { position: absolute; right: -14px; top: -14px; width: 34px; height: 34px; border-radius: 50%; background: #fffdf8; color: #1d1d22; display: grid; place-items: center; font-size: 22px; box-shadow: 0 0 0 3px #f2c94c; }
+.ce-suit.red, .ce-suitbtn.red { color: #c2232f; }
+.ce-reveal { --cw: 26px; gap: 2px; }
+.ce-reveal .pc { --cw: 26px; }
+.ce-reveal .pc > * { display: none; }
+.ce-reveal .pc::after { content: attr(aria-label); position: absolute; inset: 0; display: grid; place-items: center; font: 700 10px system-ui, sans-serif; }

@@ -1,0 +1,21 @@
+{
+  "name": "gamelobby",
+  "version": "1.0.0",
+  "description": "LAN multiplayer game hub",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test games/*/*.test.js test/*.test.js"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.22.3",
+    "ws": "^8.23.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

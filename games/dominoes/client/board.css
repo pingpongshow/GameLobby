@@ -1,0 +1,23 @@
+@import url('/games/_lib/cards.css');
+@import url('/games/_lib/dominoes.css');
+.dmg-opps { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.dmg-opp { display: grid; justify-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.dmg-reveal { display: inline-flex; flex-wrap: wrap; gap: 2px; --dw: 12px; justify-content: center; }
+.dmg-reveal .dm-tile { --dw: 12px; }
+.dmg-felt { padding: 12px 8px 8px; min-height: 180px; display: grid; align-content: center; gap: 8px; }
+.dmg-line { display: grid; gap: 6px; padding: 0 8px; min-width: 0; }
+.dmg-row { display: flex; align-items: center; justify-content: flex-start; min-height: 30px; }
+.dmg-row.rev { justify-content: flex-end; }
+.dmg-row.center { justify-content: center; }
+.dmg-row .dm-tile { flex: none; }
+.dmg-end { flex: none; width: calc(var(--dw) * 1.5); height: calc(var(--dw) * 2); padding: 0; border-radius: 8px; border: 2px dashed rgba(255,255,255,.45);
+  background: rgba(0,0,0,.18); color: #f3efe4; display: grid; place-items: center; align-content: center; line-height: 1; cursor: default; font: inherit; }
+.dmg-end b { font-size: calc(var(--dw) * .7); }
+.dmg-end small { font-size: 9px; opacity: .8; text-transform: uppercase; letter-spacing: .03em; }
+.dmg-end.go { border: 2px solid #f2c94c; background: rgba(242, 201, 76, .25); box-shadow: 0 0 10px #f2c94c99; cursor: pointer; animation: dmg-pulse 1s ease-in-out infinite alternate; }
+@keyframes dmg-pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .dmg-end.go { animation: none; } }
+.dmg-info { text-align: center; font-size: .85rem; opacity: .9; }
+.dmg-me { display: flex; justify-content: center; }
+.dmg-hand .dm-hand { padding-top: 12px; }
+.dmg-scores p { margin: 0 0 8px; }

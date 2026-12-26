@@ -1,0 +1,56 @@
+/* Mancala: a carved wooden board with round pits. */
+.mc { display: grid; gap: 10px; }
+.mc-players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mc-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.mc-player.turn { box-shadow: 0 0 0 2px var(--pc); }
+.mc-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--pc); flex: none; }
+.mc-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.mc-pname i { font-weight: 400; color: var(--muted); }
+.mc-pname .off { color: #b4442a; }
+.mc-status { min-height: 2.6em; }
+
+.mc-board {
+  --pit: clamp(38px, 10.5vw, 84px);
+  display: grid; grid-template-columns: calc(var(--pit) * .95) repeat(6, var(--pit)) calc(var(--pit) * .95);
+  grid-template-rows: var(--pit) var(--pit); gap: clamp(4px, 1.2vw, 10px);
+  justify-content: center; padding: clamp(8px, 2vw, 18px); border-radius: 999px / 60%;
+  background: linear-gradient(160deg, #c98a4b, #a2622a 60%, #8a5021);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.25), inset 0 -3px 0 rgba(0,0,0,.25), 0 6px 18px rgba(0,0,0,.25);
+  margin: 0 auto; width: max-content; max-width: 100%;
+}
+.mc-row { display: contents; }
+.mc-row.top > .mc-pit { grid-row: 1; }
+.mc-row.bottom > .mc-pit { grid-row: 2; }
+.mc-store { grid-row: 1 / span 2; position: relative; border-radius: 999px; background: #6b3d17;
+  box-shadow: inset 0 4px 10px rgba(0,0,0,.5); border: 3px solid transparent; }
+.mc-store.left { grid-column: 1; }
+.mc-store.right { grid-column: 8; border-color: var(--pc); }
+.mc-store.left { border-color: var(--pc); }
+.mc-label { position: absolute; left: 50%; bottom: -1.5em; transform: translateX(-50%); font-size: .7rem; white-space: nowrap; color: var(--muted); max-width: 120%; overflow: hidden; text-overflow: ellipsis; }
+.mc-pit {
+  position: relative; border: 0; padding: 0; border-radius: 50%; background: #6b3d17; cursor: default; font: inherit; color: inherit;
+  box-shadow: inset 0 4px 10px rgba(0,0,0,.5); -webkit-tap-highlight-color: transparent;
+}
+.mc-pit.can { cursor: pointer; outline: 3px solid rgba(255, 236, 190, .85); outline-offset: 2px; }
+.mc-pit.can:hover, .mc-pit.can:focus-visible { background: #7d4a1e; }
+.mc-pit.pressed { transform: scale(.94); }
+.mc-pit.got { background: #7a4a20; }
+.mc-pit.from { box-shadow: inset 0 4px 10px rgba(0,0,0,.5), 0 0 0 3px rgba(255,255,255,.5); }
+.mc-pit.end, .mc-store.end { box-shadow: inset 0 4px 10px rgba(0,0,0,.5), 0 0 0 4px #ffe08a; }
+.mc-pit.captured { box-shadow: inset 0 4px 10px rgba(0,0,0,.5), 0 0 0 3px #e2584a; }
+.mc-seeds { position: absolute; inset: 10%; }
+.mc-seeds i { position: absolute; width: 18%; aspect-ratio: 1; margin: -9% 0 0 -9%; border-radius: 50%;
+  background: hsl(var(--h) 45% 78%); box-shadow: inset -1px -2px 0 rgba(0,0,0,.25); }
+.mc-store .mc-seeds i { width: 22%; margin: -11% 0 0 -11%; }
+.mc-count { position: absolute; right: 2px; bottom: 0; font-size: clamp(.7rem, 2.6vw, .95rem); color: #fff3d6;
+  text-shadow: 0 1px 2px #000; font-variant-numeric: tabular-nums; }
+.mc-store .mc-count { left: 50%; right: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); font-size: clamp(1rem, 4vw, 1.6rem); }
+
+/* Animation frames */
+.mc-pit.hand { box-shadow: inset 0 4px 10px rgba(0,0,0,.5), 0 0 0 3px rgba(255,255,255,.8); }
+.mc-pit.hot, .mc-store.hot { animation: mc-drop .22s ease-out; box-shadow: inset 0 4px 10px rgba(0,0,0,.5), 0 0 0 4px #ffe08a; }
+.mc-pit.hot .mc-count, .mc-store.hot .mc-count { color: #ffe08a; }
+.mc-pit.grab { animation: mc-grab .26s ease-in forwards; box-shadow: inset 0 4px 10px rgba(0,0,0,.5), 0 0 0 4px #e2584a; }
+@keyframes mc-drop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes mc-grab { to { filter: brightness(1.35); } }
+@media (prefers-reduced-motion: reduce) { .mc-pit, .mc-store { animation: none !important; } }

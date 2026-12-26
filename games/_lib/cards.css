@@ -1,0 +1,75 @@
+/* Shared playing-card faces (see cards-ui.js). Size with --cw on any ancestor. */
+.pc {
+  --cw: 56px;
+  position: relative; display: inline-block; flex: none;
+  width: var(--cw); height: calc(var(--cw) * 1.4); border-radius: calc(var(--cw) * .1);
+  background: #fffdf8; border: 1px solid #c9c2b2; box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  color: #1d1d22; font-family: Georgia, "Times New Roman", serif; user-select: none; -webkit-user-select: none;
+  vertical-align: top;
+}
+.pc.red { color: #c2232f; }
+.pc b { position: absolute; left: 8%; top: 4%; font-size: calc(var(--cw) * .32); line-height: 1; font-weight: 700; }
+.pc i { position: absolute; left: 9%; top: 30%; font-size: calc(var(--cw) * .26); font-style: normal; line-height: 1; }
+.pc em { position: absolute; right: 9%; bottom: 6%; font-size: calc(var(--cw) * .52); font-style: normal; line-height: 1; }
+.pc.back {
+  background: repeating-linear-gradient(45deg, #2d4f8a 0 5px, #24427a 5px 10px);
+  border: 3px solid #fffdf8; box-shadow: 0 0 0 1px #c9c2b2, 0 1px 3px rgba(0,0,0,.25);
+}
+.pc.sel { outline: 3px solid #f2c94c; outline-offset: 1px; }
+.pc.hint { box-shadow: 0 0 0 3px rgba(242, 201, 76, .8); }
+.pc.dim { filter: brightness(.75); }
+.pc-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; }
+.pc-fan { display: flex; }
+.pc-fan .pc + .pc { margin-left: calc(var(--cw, 56px) * -.55); }
+.chips-badge { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chips-badge::before { content: ""; width: .9em; height: .9em; border-radius: 50%; background: #c9a227; border: 2px dashed #fff8; box-sizing: border-box; }
+@keyframes pc-deal { from { transform: translateY(-18px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.pc.new { animation: pc-deal .25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .pc.new { animation: none; } }
+
+/* Your hand (hand-ui.js): an overlapping row of tappable cards. */
+.hand-fan { display: flex; justify-content: center; padding: 14px 4px 4px; --cw: clamp(44px, 9vw, 70px); }
+.hand-card { padding: 0; border: 0; background: none; margin-left: calc(var(--cw) * -.42); transition: transform .12s; cursor: default; }
+.hand-card:first-child { margin-left: 0; }
+.hand-card .pc { --cw: clamp(44px, 9vw, 70px); }
+.hand-card.can { cursor: pointer; }
+.hand-card.can:hover { transform: translateY(-6px); }
+.hand-card.picked { transform: translateY(-14px); }
+.hand-card.picked .pc { outline: 3px solid #f2c94c; outline-offset: 1px; }
+.hand-card.dim .pc { filter: brightness(.7) saturate(.6); }
+.backs { display: flex; --cw: 26px; }
+.backs .pc { --cw: 26px; border-width: 2px; }
+.backs .pc + .pc { margin-left: -18px; }
+.plate { background: rgba(0,0,0,.5); color: #f3efe4; border-radius: 10px; padding: 3px 10px; font-size: .9rem; border: 2px solid transparent; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.plate.turn { border-color: #f2c94c; box-shadow: 0 0 10px #f2c94c88; }
+.plate i { opacity: .8; font-weight: 400; }
+.plate .off { color: #ffb4a0; }
+.felt { background: radial-gradient(ellipse at 50% 30%, #2f8a5f, #1d6a43 60%, #154f32); border-radius: 18px; color: #f3efe4;
+  box-shadow: inset 0 0 0 6px #5a3520, 0 6px 18px rgba(0,0,0,.25); }
+/* Trick tables: seats around a centre spot. */
+.tt { position: relative; display: grid; grid-template-areas: ". top ." "left mid right" ". bottom ."; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 8px; padding: 12px; min-height: 300px; align-items: center; justify-items: center; }
+.tt-top { grid-area: top; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.tt-left { grid-area: left; } .tt-right { grid-area: right; } .tt-bottom { grid-area: bottom; } .tt-mid { grid-area: mid; }
+.tt-seat { display: grid; justify-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.tt-trick { position: relative; width: min(100%, 230px); height: 190px; --cw: clamp(40px, 8vw, 58px); }
+.tt-trick .pc { --cw: clamp(40px, 8vw, 58px); position: absolute; transform: translate(-50%, -50%); }
+.tt-trick .at-bottom { left: 50%; top: 72%; } .tt-trick .at-top { left: 50%; top: 28%; }
+.tt-trick .at-left { left: 24%; top: 50%; } .tt-trick .at-right { left: 76%; top: 50%; }
+.tt-trick .win { outline: 3px solid #f2c94c; }
+.tt-info { font-size: .85rem; opacity: .85; text-align: center; }
+.scoretable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.scoretable th, .scoretable td { padding: 4px 6px; border-bottom: 1px dashed var(--line); text-align: right; }
+.scoretable th:first-child, .scoretable td:first-child { text-align: left; }
+.scoretable tr.total td { font-weight: 800; border-bottom: 0; }
+.tt-trick.old .pc { opacity: .55; }
+.tt-trick.old .pc.win { opacity: .9; }
+.ct-controls { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; min-height: 40px; }
+.ct-msg { text-align: center; min-height: 1.5em; }
+.ct { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.tt-left .plate, .tt-right .plate { white-space: normal; text-align: center; line-height: 1.25; }
+/* Small cards for score breakdowns: just rank and suit. */
+.pc.mini { --cw: 28px; vertical-align: middle; }
+.pc.mini > * { display: none; }
+.pc.mini::after { content: attr(aria-label); position: absolute; inset: 0; display: grid; place-items: center; font: 700 11px system-ui, sans-serif; }
+.tt-left .plate, .tt-right .plate { overflow-wrap: anywhere; }

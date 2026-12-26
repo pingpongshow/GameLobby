@@ -1,0 +1,56 @@
+@import url('/games/_lib/cards.css');
+/* Seven-Card Stud: oval felt table, each seat with its down and up cards; your cards below. All rules scoped to .sd. */
+.sd { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.sd-felt { position: relative; aspect-ratio: 16 / 10; width: 100%; max-height: 72vh; margin: 0 auto;
+  background: radial-gradient(ellipse at 50% 40%, #2f8a5f, #1d6a43 60%, #154f32); border-radius: 50% / 45%;
+  box-shadow: inset 0 0 0 10px #5a3520, inset 0 0 0 13px #c9a227, 0 8px 20px rgba(0,0,0,.3); color: #f3efe4; }
+.sd-center { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 4px; max-width: 56%; }
+.sd-comm { display: grid; justify-items: center; gap: 2px; }
+.sd-comm .pc { --cw: clamp(30px, 6vw, 50px); }
+.sd-comm small { font-size: .7rem; opacity: .8; }
+.sd-pot { font-size: 1.15rem; }
+.sd-info, .sd-lastmove { font-size: .78rem; opacity: .8; text-align: center; }
+.sd-lastmove { font-style: italic; }
+.sd-seat { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; width: clamp(100px, 24vw, 170px); }
+.sd-seat.dim { opacity: .5; }
+.sd-cards { display: flex; align-items: flex-end; gap: 4px; min-height: calc(clamp(20px, 3.6vw, 30px) * 1.4); --cw: clamp(20px, 3.6vw, 30px); }
+.sd-downs, .sd-ups { display: flex; }
+.sd-cards .pc { --cw: clamp(20px, 3.6vw, 30px); }
+.sd-downs .pc { border-width: 2px; }
+.sd-downs .pc + .pc { margin-left: calc(clamp(20px, 3.6vw, 30px) * -.6); }
+.sd-ups .pc + .pc { margin-left: calc(clamp(20px, 3.6vw, 30px) * -.2); }
+.sd-cards .pc.mini::after { font-size: clamp(8px, 1.6vw, 11px); }
+.sd-plate { background: rgba(0,0,0,.55); border-radius: 10px; padding: 3px 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 6px;
+  font-size: clamp(11px, 1.8vw, 14px); max-width: 100%; border: 2px solid transparent; }
+.sd-plate b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.sd-plate i { opacity: .8; font-weight: 400; }
+.sd-seat.turn .sd-plate { border-color: #f2c94c; box-shadow: 0 0 10px #f2c94c88; }
+.sd-plate .off { color: #ffb4a0; }
+.sd-st { font-size: .75em; opacity: .85; text-transform: uppercase; letter-spacing: .03em; }
+.sd-btn { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #fff; color: #1d1d22; font-weight: 800; font-size: 11px; }
+.sd-bet { background: #c9a227; color: #1d1d22; border-radius: 999px; padding: 0 8px; font-weight: 800; font-size: .8rem; }
+.sd-bet.ghost { background: rgba(255,255,255,.2); color: #fff; font-weight: 600; }
+.sd-msg { min-height: 1.5em; text-align: center; }
+.sd-mine { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+.sd-hand { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; --cw: clamp(42px, 10vw, 66px); }
+.sd-hand.folded { opacity: .45; }
+.sd-group { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; position: relative; padding-bottom: 16px; }
+.sd-group .pc { --cw: clamp(42px, 10vw, 66px); }
+.sd-group small { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: .7rem; opacity: .7; white-space: nowrap; }
+.sd-group .pc.sd-hidden { box-shadow: 0 0 0 2px #2d4f8a, 0 1px 3px rgba(0,0,0,.25); background: #eef2fa; }
+.sd-best { font-size: .9rem; }
+.sd-acts { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.sd-acts .btn { min-width: 96px; }
+.sd-hint { text-align: center; font-size: .85rem; opacity: .8; margin-top: 6px; }
+.sd-lh h3 { margin-bottom: 6px; }
+.sd-minis { display: inline-flex; gap: 3px; flex-wrap: wrap; }
+.sd-minis .pc.sd-wasdown { background: #eef2fa; box-shadow: 0 0 0 1px #2d4f8a; }
+.sd-potline { padding: 4px 0; }
+.sd-shown { display: flex; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap; }
+.sd-shown > span:first-child { min-width: 90px; font-weight: 600; }
+.sd-net { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sd-net.up { color: #2f8a3f; }
+.sd-net.down { color: #b4442a; }
+.sd-log { margin: 6px 0 0; padding-left: 20px; font-size: .85rem; columns: 2 220px; }
+.sd-log .st { list-style: none; font-weight: 700; margin-left: -20px; }
+@media (max-width: 560px) { .sd-felt { aspect-ratio: 3 / 4; border-radius: 45% / 50%; } }

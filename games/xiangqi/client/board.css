@@ -1,0 +1,50 @@
+/* Chinese Chess: a pale wooden board with ink lines, red and black discs. */
+.xq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.xq-players { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.xq-player { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 8px; row-gap: 3px;
+  padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.xq-player.turn { box-shadow: 0 0 0 2px #b8322a; }
+.xq-chip { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #0003; display: inline-block; }
+.xq-chip.red { background: #c0392b; }
+.xq-chip.black { background: #22201e; }
+.xq-pname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.xq-pname i { font-weight: 400; color: var(--muted); }
+.xq-pname .off { color: #b4442a; }
+.xq-taken { grid-column: 1 / -1; min-height: 18px; display: flex; flex-wrap: wrap; gap: 2px; }
+.xq-mini { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; font-weight: 700;
+  background: #f3e3c3; border: 1.5px solid currentColor; line-height: 1; }
+.xq-mini.red { color: #b8322a; }
+.xq-mini.black { color: #22201e; }
+.xq-status { display: flex; align-items: center; gap: 8px; min-height: 2.6em; }
+.xq-msg { flex: 1; min-width: 0; }
+.xq-warn { color: #c0392b; }
+.xq-wrap { width: min(100%, 64vh, 560px); margin: 0 auto; }
+.xq-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.xq-bg { fill: #e8c98f; stroke: #a5773f; stroke-width: 4; }
+.xq-line { stroke: #5a3b1c; stroke-width: 2; }
+.xq-frame { fill: none; stroke: #5a3b1c; stroke-width: 3.5; }
+.xq-mark { fill: none; stroke: #5a3b1c; stroke-width: 1.6; }
+.xq-river { fill: #5a3b1c; opacity: .7; font-size: 30px; text-anchor: middle; dominant-baseline: central; letter-spacing: 8px; font-family: serif; }
+.xq-hit { fill: transparent; }
+.xq-pt.target { cursor: pointer; }
+.xq-hint { fill: rgba(46, 125, 90, .8); stroke: #fff6e0; stroke-width: 2.5; pointer-events: none; }
+.xq-from { fill: rgba(70, 120, 200, .22); stroke: #3b6fc0; stroke-width: 2.5; stroke-dasharray: 5 4; pointer-events: none; }
+.xq-piece { transition: transform .26s ease-in-out; }
+.xq-disc { fill: #f6e7c8; stroke: #7a5a30; stroke-width: 2.5; filter: drop-shadow(0 2px 1.5px rgba(0,0,0,.35)); }
+.xq-ring { fill: none; stroke-width: 1.8; }
+.xq-piece.red .xq-ring { stroke: #b8322a; }
+.xq-piece.black .xq-ring { stroke: #2a2622; }
+.xq-ch { font-size: 27px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", serif; }
+.xq-ch.west { font-family: system-ui, sans-serif; font-size: 25px; }
+.xq-piece.red .xq-ch { fill: #b8322a; }
+.xq-piece.black .xq-ch { fill: #2a2622; }
+.xq-lastdot { fill: #3b6fc0; stroke: #fff; stroke-width: 1.5; pointer-events: none; }
+.xq-piece.can { cursor: pointer; }
+.xq-piece.can .xq-hit { fill: rgba(46, 125, 90, .22); }
+.xq-piece.sel .xq-hit { fill: rgba(46, 125, 90, .7); }
+.xq-piece.capt { cursor: pointer; }
+.xq-piece.capt .xq-hit { fill: rgba(226, 88, 74, .35); stroke: #e2584a; stroke-width: 3; stroke-dasharray: 6 5; }
+.xq-piece.checked .xq-disc { stroke: #e2584a; stroke-width: 5; }
+.xq-piece.checked .xq-hit { fill: rgba(226, 88, 74, .45); }
+.xq-labels { justify-self: center; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { .xq-piece { transition: none !important; } }

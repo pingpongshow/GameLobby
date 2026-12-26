@@ -1,0 +1,41 @@
+/* Hex: a rhombus of hexagons framed by red (top/bottom) and blue (left/right) edges. */
+.hx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.hx-players { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.hx-player { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 8px; row-gap: 2px;
+  padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.hx-player.turn { box-shadow: 0 0 0 2px #c0392b; }
+.hx-chip { width: 16px; height: 16px; border-radius: 4px; border: 2px solid #0003; display: inline-block; }
+.hx-chip.red { background: #d2463a; }
+.hx-chip.blue { background: #2f6fbf; }
+.hx-pname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.hx-pname i { font-weight: 400; color: var(--muted); }
+.hx-pname .off { color: #b4442a; }
+.hx-count { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.hx-goal { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); }
+.hx-status { display: flex; align-items: center; gap: 8px; min-height: 2.6em; flex-wrap: wrap; }
+.hx-msg { flex: 1; min-width: 0; }
+.hx-wrap { width: min(100%, 900px); margin: 0 auto; }
+.hx-board { display: block; width: 100%; height: auto; max-height: 78vh; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.hx-edge.red { fill: #d2463a; }
+.hx-edge.blue { fill: #2f6fbf; }
+.hx-cell polygon { stroke: #8a7a62; stroke-width: 1.2; }
+.hx-cell.empty polygon { fill: #efe6d2; }
+.hx-cell.red polygon { fill: #d2463a; }
+.hx-cell.blue polygon { fill: #2f6fbf; }
+.hx-cell.can { cursor: pointer; }
+.hx-ghost { opacity: 0; pointer-events: none; }
+.hx-ghost.red { fill: #d2463a; }
+.hx-ghost.blue { fill: #2f6fbf; }
+@media (hover: hover) { .hx-cell.can:hover .hx-ghost { opacity: .45; } }
+.hx-cell.pending .hx-ghost { opacity: .7; }
+.hx-cell.pending polygon { stroke: #1d1d22; stroke-width: 2.5; stroke-dasharray: 4 3; }
+.hx-last { fill: #fff; stroke: #1d1d22; stroke-width: 1.2; pointer-events: none; }
+.hx-cell.win polygon { stroke: #ffd34d; stroke-width: 2.6; }
+.hx-winline { fill: none; stroke: #ffd34d; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: .9; pointer-events: none; }
+.hx-swapline { stroke: #1d1d22; stroke-width: 2; stroke-dasharray: 3 4; opacity: .6; pointer-events: none; }
+.hx-swapfrom { fill: none; stroke: #1d1d22; stroke-width: 2; stroke-dasharray: 3 3; opacity: .7; pointer-events: none; }
+.hx-confirm { justify-self: center; font-size: .9rem; }
+.hx-cell > polygon { transform-box: fill-box; transform-origin: center; }
+.hx-cell.drop > polygon { animation: hx-drop .22s ease-out; }
+@keyframes hx-drop { from { transform: scale(1.35); opacity: .2; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hx-cell > polygon { animation: none !important; } }

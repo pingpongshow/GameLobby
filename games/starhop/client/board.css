@@ -1,0 +1,34 @@
+/* Star Hop: a pale star on a slate field with glassy marbles. */
+.sh { display: grid; gap: 10px; }
+.sh-players { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.sh-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card);
+  border: 1px solid var(--line); border-left: 5px solid var(--pc); min-width: 0; }
+.sh-player.turn { box-shadow: 0 0 0 2px var(--pc); }
+.sh-player.resigned { opacity: .5; }
+.sh-chip { width: 16px; height: 16px; border-radius: 50%; background: var(--pc); flex: none; border: 2px solid #0003; }
+.sh-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.sh-pname i { font-weight: 400; color: var(--muted); }
+.sh-pname .off { color: #b4442a; }
+.sh-score { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sh-score small { font-weight: 400; color: var(--muted); }
+.sh-status { display: flex; align-items: center; gap: 8px; min-height: 2.6em; }
+.sh-msg { flex: 1; }
+.sh-wrap { width: min(100%, 72vh, 640px); margin: 0 auto; background: #2d3a4a; border-radius: 18px; padding: 6px; box-sizing: border-box; }
+.sh-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.sh-star { fill: #e9e2d0; stroke: #cbbf9f; stroke-width: 3; stroke-linejoin: round; }
+.sh-pt { opacity: .28; pointer-events: none; }
+.sh-goal { fill: none; stroke-width: 4; stroke-dasharray: 9 7; stroke-linejoin: round; opacity: .55; pointer-events: none; }
+.sh-goal.mine { opacity: 1; stroke-width: 5; }
+.sh-hit { fill: transparent; }
+.sh-pit { fill: #8f866f; stroke: #6f6753; stroke-width: 2; }
+.sh-hole.dest { cursor: pointer; }
+.sh-hole.dest .sh-pit { fill: #fff6c9; stroke: #f2c94c; stroke-width: 4; }
+.sh-hole.can { cursor: pointer; }
+.sh-marble { stroke: rgba(0, 0, 0, .45); stroke-width: 2; }
+.sh-marble.can { stroke: #fff6c9; stroke-width: 3.5; }
+.sh-marble.sel { stroke: #ffde59; stroke-width: 6; }
+.sh-marble.lastmoved { stroke: #fff; stroke-width: 4; }
+.sh-shine { fill: #fff; opacity: .45; pointer-events: none; }
+.sh-dot { pointer-events: none; opacity: .8; }
+.sh-trail { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 9; opacity: .9; pointer-events: none; }
+.sh-from { fill: none; stroke-width: 3; stroke-dasharray: 4 4; pointer-events: none; }

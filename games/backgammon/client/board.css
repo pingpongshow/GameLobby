@@ -1,0 +1,46 @@
+/* Backgammon: walnut frame, green felt, ivory and onyx checkers. */
+.bg { display: grid; gap: 10px; }
+.bg-players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bg-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; flex-wrap: wrap; }
+.bg-player.turn { box-shadow: 0 0 0 2px #c9a227; }
+.bg-chip { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid #0003; }
+.bg-chip.ivory { background: #f3ede1; }
+.bg-chip.onyx { background: #2a2523; }
+.bg-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.bg-pname i { font-weight: 400; color: var(--muted); }
+.bg-pname .off { color: #b4442a; }
+.bg-count { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bg-status { min-height: 2.6em; }
+.bg-wrap { width: min(100%, 880px); margin: 0 auto; }
+.bg-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.bg-frame { fill: #5a3520; }
+.bg-felt { fill: #2c5a46; }
+.bg-bar { fill: #4a2b19; }
+.bg-tray { fill: #3d2414; }
+.bg-tray.tgt, .bg-bar.tgt { fill: #6f8f4e; cursor: pointer; }
+.bg-hit { fill: transparent; }
+.bg-pt.a { fill: #c9a77a; }
+.bg-pt.b { fill: #8c3b2a; }
+.bg-pt.last { filter: brightness(1.25); }
+.bg-pt.tgt { fill: #8dbf5e; }
+[data-at] { cursor: pointer; }
+.bg-num { fill: #e9dcc4; font: 600 13px system-ui, sans-serif; text-anchor: middle; opacity: .6; pointer-events: none; }
+.bg-ck { stroke-width: 2.5; }
+.bg-ck.ivory { fill: #f3ede1; stroke: #9c8f78; }
+.bg-ck.onyx { fill: #2a2523; stroke: #000; }
+.bg-ck.can { stroke: #f2c94c; stroke-width: 4; }
+.bg-ck.sel { stroke: #ffde59; stroke-width: 7; }
+.bg-ghost { fill: rgba(242, 201, 76, .45); stroke: #f2c94c; stroke-width: 2; stroke-dasharray: 5 4; pointer-events: none; }
+.bg-more { font: 700 18px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+.bg-more.ivory { fill: #2a2523; }
+.bg-more.onyx { fill: #f3ede1; }
+.bg-offck.ivory { fill: #f3ede1; }
+.bg-offck.onyx { fill: #1b1716; stroke: #6b5b4f; }
+.bg-offlabel { fill: #fff; font: 800 15px system-ui, sans-serif; text-anchor: middle; pointer-events: none; }
+.bg-die rect { stroke-width: 2; }
+.bg-die.ivory rect { fill: #fffdf8; stroke: #9c8f78; }
+.bg-die.ivory circle { fill: #2a2523; }
+.bg-die.onyx rect { fill: #2a2523; stroke: #000; }
+.bg-die.onyx circle { fill: #f3ede1; }
+.bg-die.used { opacity: .3; }
+.bg-die { pointer-events: none; }

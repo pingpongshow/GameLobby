@@ -1,0 +1,38 @@
+/* Five in a Row: a light wooden board with black and white stones. */
+.fr { display: grid; gap: 10px; }
+.fr-players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fr-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.fr-player.turn { box-shadow: 0 0 0 2px #b07a2a; }
+.fr-chip { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid #0003; }
+.fr-chip.black { background: #1d1d22; border-color: #fff8; }
+.fr-chip.white { background: #f6f3ec; }
+.fr-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.fr-pname i { font-weight: 400; color: var(--muted); }
+.fr-pname .off { color: #b4442a; }
+.fr-count { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.fr-status { display: flex; align-items: center; gap: 8px; min-height: 2.6em; }
+.fr-msg { flex: 1; }
+.fr-wrap { width: min(100%, 76vh, 680px); margin: 0 auto; overflow: auto; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.fr-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.fr-bg { fill: #e3bf7f; }
+.fr-grid { stroke: #6b4a22; stroke-width: 1.5; }
+.fr-edge { fill: none; stroke: #6b4a22; stroke-width: 3; }
+.fr-star { fill: #6b4a22; }
+.fr-pt rect { fill: transparent; }
+.fr-pt.can { cursor: pointer; }
+.fr-ghost { opacity: 0; pointer-events: none; }
+.fr-ghost.black { fill: #1d1d22; }
+.fr-ghost.white { fill: #f6f3ec; stroke: #0005; stroke-width: 1.5; }
+@media (hover: hover) { .fr-pt.can:hover .fr-ghost { opacity: .35; } }
+.fr-ghost.pending { opacity: .6; stroke: #e2584a; stroke-width: 3; stroke-dasharray: 5 4; }
+.fr-stone circle:first-child { stroke: rgba(0,0,0,.45); stroke-width: 1.5; }
+.fr-stone.black circle:first-child { fill: #1d1d22; }
+.fr-stone.white circle:first-child { fill: #f6f3ec; }
+.fr-last { fill: #e2584a; }
+.fr-win { stroke: #e2584a; stroke-width: 6; stroke-linecap: round; opacity: .75; pointer-events: none; }
+.fr-winring { fill: none; stroke: #e2584a; stroke-width: 3; pointer-events: none; }
+.fr-confirm { justify-self: center; font-size: .9rem; }
+.fr-stone > circle { transform-box: fill-box; transform-origin: center; }
+.fr-stone.drop > circle { animation: fr-drop .22s ease-out; }
+@keyframes fr-drop { from { transform: scale(1.5); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fr-stone > circle { animation: none !important; } }

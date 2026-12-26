@@ -1,0 +1,54 @@
+@import url('/games/_lib/cards.css');
+/* Roulette: wheel strip, felt layout, chip selector. */
+.rl { display: grid; gap: 12px; }
+.rl-top { display: grid; gap: 8px; }
+.rl-strip { position: relative; overflow: hidden; height: 64px; border-radius: 12px; background: #3b2416; box-shadow: inset 0 0 0 4px #c9a227, 0 4px 12px rgba(0,0,0,.25); }
+.rl-reel { position: absolute; left: 50%; top: 0; display: flex; height: 100%; align-items: center; will-change: transform; }
+.rl-pocket { flex: none; width: 54px; height: 48px; display: grid; place-items: center; color: #fff; font: 700 20px system-ui, sans-serif; border-right: 1px solid rgba(255,255,255,.2); }
+.rl-pocket.red, .rl-hist.red, .rl-spot.red { background: #b3202c; }
+.rl-pocket.black, .rl-hist.black, .rl-spot.black { background: #1d1d22; }
+.rl-pocket.green, .rl-hist.green, .rl-spot.green { background: #1d7a4a; }
+.rl-pointer { position: absolute; left: 50%; top: 0; bottom: 0; width: 58px; transform: translateX(-50%); border: 3px solid #f2c94c; border-radius: 8px; pointer-events: none; box-shadow: 0 0 12px #f2c94c88; }
+.rl-history { display: flex; gap: 4px; flex-wrap: wrap; min-height: 26px; }
+.rl-hist { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 4px; border-radius: 6px; color: #fff; font: 700 13px system-ui, sans-serif; opacity: .8; }
+.rl-hist.latest { opacity: 1; outline: 2px solid #f2c94c; }
+.rl-msg { min-height: 1.5em; }
+.rl-layout { display: grid; grid-template-columns: 1.1fr repeat(12, 1fr) 1.3fr; grid-template-rows: repeat(3, minmax(38px, 52px)) 40px 40px; gap: 2px;
+  background: #154f32; padding: 8px; border-radius: 14px; box-shadow: inset 0 0 0 4px #5a3520; overflow-x: auto; }
+.rl-spot { position: relative; border: 1px solid rgba(255,255,255,.35); color: #fff; font: 700 clamp(11px, 2.4vw, 16px) system-ui, sans-serif; padding: 0; min-width: 0;
+  display: grid; place-items: center; border-radius: 4px; background: transparent; cursor: default; }
+.rl-spot.out { background: rgba(255,255,255,.06); }
+.rl-spot.redd { background: #b3202c; }
+.rl-spot.blackd { background: #1d1d22; }
+.rl-layout.live .rl-spot { cursor: pointer; }
+.rl-layout.live .rl-spot:hover { box-shadow: inset 0 0 0 2px #f2c94c; }
+.rl-spot.hit { box-shadow: inset 0 0 0 3px #f2c94c, 0 0 10px #f2c94c; z-index: 1; }
+.rl-mychip { position: absolute; right: 2px; bottom: 2px; min-width: 24px; height: 24px; padding: 0 3px; border-radius: 12px; background: var(--sc); color: #1d1d22;
+  border: 2px dashed #fff; font: 800 10px system-ui, sans-serif; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.5); z-index: 2; }
+.rl-dots { position: absolute; left: 2px; top: 2px; display: flex; gap: 2px; }
+.rl-dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #fff; }
+.rl-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.rl-chipsel { display: flex; gap: 8px; }
+.rl-chip { width: 48px; height: 48px; border-radius: 50%; border: 4px dashed rgba(255,255,255,.75); color: #fff; font: 700 14px system-ui, sans-serif; cursor: pointer; opacity: .6; }
+.rl-chip.on { opacity: 1; transform: translateY(-3px); box-shadow: 0 0 0 3px #f2c94c; }
+.rl-chip.c5 { background: #8a8f98; }
+.rl-chip.c25 { background: #2f8a3f; }
+.rl-chip.c100 { background: #1d1d22; }
+.rl-chip.c500 { background: #7b3fa0; }
+.rl-btns { display: flex; gap: 8px; }
+.rl-players { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.rl-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.rl-player.turn { box-shadow: 0 0 0 2px #c9a227; }
+.rl-sc { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.rl-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.rl-pname i { font-weight: 400; color: var(--muted); }
+.rl-staked, .rl-st { font-size: .8rem; color: var(--muted); }
+.rl-lr h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.rl-lrrow { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap; }
+.rl-lrbets { display: flex; gap: 6px; flex-wrap: wrap; font-size: .85rem; }
+.rl-lrbets .won { color: #2f8a3f; font-weight: 700; }
+.rl-lrbets .lost { color: var(--muted); text-decoration: line-through; }
+.rl-net { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rl-net.up { color: #2f8a3f; }
+.rl-net.down { color: #b4442a; }
+@media (prefers-reduced-motion: reduce) { .rl-reel { transition: none !important; } }

@@ -1,0 +1,38 @@
+/* Nine-Board Noughts and Crosses: nine paper boards on an ink-blue table; X in coral, O in teal. */
+.ut { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.ut-players { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.ut-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.ut-player.turn { box-shadow: 0 0 0 2px #6a4fb3; }
+.ut-chip { width: 22px; height: 22px; border-radius: 6px; flex: none; display: grid; place-items: center; font-weight: 800; color: #fff; }
+.ut-chip.p0 { background: #e2584a; }
+.ut-chip.p1 { background: #1f9a8a; }
+.ut-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ut-pname i { font-weight: 400; color: var(--muted); }
+.ut-pname .off { color: #b4442a; }
+.ut-count { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.ut-status { display: flex; align-items: center; min-height: 2.6em; }
+.ut-msg { flex: 1; min-width: 0; }
+.ut-wrap { width: min(100%, 74vh, 560px); margin: 0 auto; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.ut-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ut-bg { fill: #283046; }
+.ut-small { fill: #f4f0e6; stroke: transparent; stroke-width: 4; }
+.ut-small.done { fill: #d9d4c8; }
+.ut-small.live.p0 { stroke: #e2584a; fill: #fff6e2; }
+.ut-small.live.p1 { stroke: #1f9a8a; fill: #fff6e2; }
+.ut-sq { fill: #0000000a; }
+.ut-sq.last { fill: #f3d36b; }
+.ut-cell.can { cursor: pointer; }
+.ut-cell.can .ut-sq { fill: #6a4fb31f; }
+.ut-x line { stroke: #e2584a; stroke-width: 5; stroke-linecap: round; }
+.ut-o { fill: none; stroke: #1f9a8a; stroke-width: 5; }
+.ut-x.ghost, .ut-o.ghost { opacity: 0; pointer-events: none; }
+@media (hover: hover) { .ut-cell.can:hover .ghost { opacity: .35; } }
+.ut-claim { fill: #f4f0e6; opacity: .72; pointer-events: none; }
+.ut-full { fill: #9a96a0; opacity: .35; pointer-events: none; }
+.ut-x.big line { stroke-width: 14; }
+.ut-o.big { stroke-width: 14; }
+.ut-x.big, .ut-o.big { pointer-events: none; }
+.ut-win { stroke: #283046; stroke-width: 10; stroke-linecap: round; opacity: .75; pointer-events: none; }
+.ut-x.pop, .ut-o.pop { transform-box: fill-box; transform-origin: center; animation: ut-pop .25s ease-out; }
+@keyframes ut-pop { from { transform: scale(1.5); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ut-x.pop, .ut-o.pop { animation: none !important; } }

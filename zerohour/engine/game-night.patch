@@ -1,0 +1,526 @@
+diff --git a/Core/GameEngine/Source/Common/FrameRateLimit.cpp b/Core/GameEngine/Source/Common/FrameRateLimit.cpp
+index 11b95f1..14e4b09 100644
+--- a/Core/GameEngine/Source/Common/FrameRateLimit.cpp
++++ b/Core/GameEngine/Source/Common/FrameRateLimit.cpp
+@@ -107,7 +107,13 @@ Real FrameRateLimit::wait(UnsignedInt maxFps)
+ 	// (OpenAL streaming) - audible as crackling. Millisecond sleep precision
+ 	// is plenty; rAF paces presentation anyway.
+ 	const double fullSleep = targetSeconds - elapsedSeconds;
++#ifndef __EMSCRIPTEN_PTHREADS__
++	// Single-threaded build: the web tick already skips early frames; never
++	// sleep (a main-thread sleep is a busy-wait in Emscripten).
++	if (false)
++#else
+ 	if (fullSleep > 0.0)
++#endif
+ 	{
+ 		struct timespec sleepTime;
+ 		sleepTime.tv_sec = static_cast<time_t>(fullSleep);
+diff --git a/Core/GameEngine/Source/GameClient/GUI/LoadScreen.cpp b/Core/GameEngine/Source/GameClient/GUI/LoadScreen.cpp
+index fbadec6..a315c79 100644
+--- a/Core/GameEngine/Source/GameClient/GUI/LoadScreen.cpp
++++ b/Core/GameEngine/Source/GameClient/GUI/LoadScreen.cpp
+@@ -165,6 +165,11 @@ static void gxWebPumpLoadFrame(void)
+ 	static double s_lastPump = 0.0;
+ 	static unsigned char *s_buf = nullptr;
+ 	static int s_bufW = 0, s_bufH = 0;
++#ifndef __EMSCRIPTEN_PTHREADS__
++	// Single-threaded build: the canvas belongs to the main thread; nothing is
++	// presented until the load returns, so skip the readback entirely.
++	return;
++#endif
+ 	const double now = emscripten_get_now();
+ 	if (now - s_lastPump < 33.0) return;   // ~30 fps (mission intro movies play in this path)
+ 	s_lastPump = now;
+diff --git a/Core/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp b/Core/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp
+index 4969f91..77eff42 100644
+--- a/Core/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp
++++ b/Core/Libraries/Source/WWVegas/WW3D2/dx8wrapper.cpp
+@@ -175,7 +175,14 @@ bool DX8Wrapper::Pillarbox_Setup(int gameW, int gameH)
+ 	}
+ 
+ 	// No pillarbox needed if backbuffer matches game resolution
++#ifndef __EMSCRIPTEN__
+ 	if (bbW == gameW && bbH == gameH) return false;
++#else
++	// Game Night: the WebGL backend renders in D3D row order and relies on
++	// this offscreen pass to present the frame the right way up; without it
++	// (backbuffer exactly the game size, e.g. a 100%-scaled desktop) the
++	// whole screen is shown upside down. Always keep the pass on the web.
++#endif
+ 
+ 	// Create offscreen render target at game resolution
+ 	HRESULT hr = D3DDevice->CreateTexture(gameW, gameH, 1, D3DUSAGE_RENDERTARGET,
+diff --git a/Core/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp b/Core/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp
+index 8211055..f1615e1 100644
+--- a/Core/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp
++++ b/Core/Libraries/Source/WWVegas/WW3D2/render2dsentence.cpp
+@@ -1651,6 +1651,7 @@ FontCharsClass::Update_Current_Buffer (int char_width)
+ #include <cctype>
+ #include <cstdio>
+ #include <unistd.h>
++#include <cerrno>
+ 
+ ////////////////////////////////////////////////////////////////////////////////////
+ //
+@@ -1773,6 +1774,7 @@ FontCharsClass::Create_Freetype_Font (const char *font_name)
+ 	//
+ 	FT_Error error = FT_Init_FreeType( &FTLibrary );
+ 	if ( error != 0 ) {
++		fprintf( stderr, "[font] FT_Init_FreeType failed (%d)\n", (int)error );
+ 		return false;
+ 	}
+ 
+@@ -1796,6 +1798,9 @@ FontCharsClass::Create_Freetype_Font (const char *font_name)
+ 	//
+ 	const char *font_path = Locate_Font_FontConfig( font_name );
+ 	if ( font_path == nullptr ) {
++		char cwd[512] = "";
++		getcwd( cwd, sizeof(cwd) );
++		fprintf( stderr, "[font] no font file for '%s' (cwd=%s, errno=%d)\n", font_name, cwd, errno );
+ 		FT_Done_FreeType( FTLibrary );
+ 		FTLibrary = nullptr;
+ 		return false;
+@@ -1806,6 +1811,7 @@ FontCharsClass::Create_Freetype_Font (const char *font_name)
+ 	//
+ 	error = FT_New_Face( FTLibrary, font_path, 0, &FTFace );
+ 	if ( error != 0 ) {
++		fprintf( stderr, "[font] FT_New_Face(%s) failed (%d)\n", font_path, (int)error );
+ 		FT_Done_FreeType( FTLibrary );
+ 		FTLibrary = nullptr;
+ 		return false;
+@@ -1828,7 +1834,8 @@ FontCharsClass::Create_Freetype_Font (const char *font_name)
+ 	//
+ 	if ( FT_IS_SCALABLE( FTFace ) ) {
+ 		CharAscent = FT_MulFix( FTFace->ascender, FTFace->size->metrics.y_scale ) >> 6;
+-		int descent = -FT_MulFix( FTFace->descender, FTFace->size->metrics.y_scale ) >> 6;
++		// Game Night: round the descent up so the lowest antialiased row fits in the cell.
++		int descent = ( -FT_MulFix( FTFace->descender, FTFace->size->metrics.y_scale ) + 63 ) >> 6;
+ 		CharHeight = CharAscent + descent;
+ 		CharOverhang = 0;
+ 	} else {
+@@ -1944,7 +1951,7 @@ FontCharsClass::Store_Freetype_Char (WCHAR ch)
+ 	//
+ 	//	Calculate bitmap offsets (match GDI baseline)
+ 	//
+-	int x_offset = glyph->bitmap_left;
++	int x_offset = glyph->bitmap_left + x_pos;
+ 	int descent = CharHeight - CharAscent;
+ 	int y_offset = (CharHeight - glyph->bitmap_top) - descent;
+ 
+@@ -1952,16 +1959,25 @@ FontCharsClass::Store_Freetype_Char (WCHAR ch)
+ 	//	Prevent invalid buffer access
+ 	//
+ 	if ( x_offset < 0 ) x_offset = 0;
+-	if ( y_offset < 0 ) y_offset = 0;
++	// Game Night: don't push a glyph that rises above the ascent down (that
++	// only moves its bottom further out of the cell); its top rows are
++	// clipped below instead.
+ 
+ 	//
+ 	//	Copy FreeType bitmap to our buffer (convert 8-bit gray → 16-bit format)
+ 	//
+ 	for ( unsigned int row = 0; row < glyph->bitmap.rows; row++ ) {
++		// Game Night: clip to this character's CharHeight x char_width cell.
++		// Characters are stored back to back in the buffer, so rows written
++		// past the bottom of the cell landed on top of the NEXT character
++		// (stray marks over letters, e.g. in MULTIPLAYER and CREDITS).
++		const int dst_row = y_offset + (int)row;
++		if ( dst_row < 0 || dst_row >= CharHeight ) continue;
+ 		int src_index = row * glyph->bitmap.pitch;
+-		int dst_index = (y_offset + row) * char_width;
++		int dst_index = dst_row * char_width;
+ 
+ 		for ( unsigned int col = 0; col < glyph->bitmap.width; col++ ) {
++			if ( x_offset + (int)col >= (int)char_width ) break;
+ 			//
+ 			//	Get 8-bit grayscale pixel
+ 			//
+diff --git a/Core/Libraries/Source/d3d8webgl/src/webgl_pipeline.cpp b/Core/Libraries/Source/d3d8webgl/src/webgl_pipeline.cpp
+index 778ffc3..0a5f6b8 100644
+--- a/Core/Libraries/Source/d3d8webgl/src/webgl_pipeline.cpp
++++ b/Core/Libraries/Source/d3d8webgl/src/webgl_pipeline.cpp
+@@ -1217,7 +1217,9 @@ void WebGLPipeline::applyFixedState(WebGLDevice *dev)
+ 	// (top portion of the screen) rendered shifted DOWN by RTH-H, leaving a
+ 	// black band on top and offsetting picking by the same amount.
+ 	const D3DVIEWPORT8 &vp = dev->getViewport();
+-	const GLint glVpY = (GLint)m_curRTHeight - (GLint)vp.Y - (GLint)vp.Height;
++	// Game Night: actually place it from the top, as described above (the
++	// old bottom-up formula was still here and caused exactly that band).
++	const GLint glVpY = (GLint)vp.Y;
+ 	glViewport((GLint)vp.X, glVpY, (GLsizei)vp.Width, (GLsizei)vp.Height);
+ 	glDepthRangef(vp.MinZ, vp.MaxZ);
+ }
+@@ -1501,7 +1503,7 @@ void WebGLPipeline::clear(WebGLDevice *dev, unsigned flags, uint32_t argb, float
+ 	if (!full) {
+ 		glEnable(GL_SCISSOR_TEST);
+ 		// Same top-origin placement as the glViewport call in applyFixedState.
+-		const GLint glScissorY = (GLint)m_curRTHeight - (GLint)vp.Y - (GLint)vp.Height;
++		const GLint glScissorY = (GLint)vp.Y;
+ 		glScissor((GLint)vp.X, glScissorY, (GLsizei)vp.Width, (GLsizei)vp.Height);
+ 	}
+ 
+diff --git a/GeneralsMD/Code/GameEngine/Source/Common/GameEngine.cpp b/GeneralsMD/Code/GameEngine/Source/Common/GameEngine.cpp
+index 937e516..68b2152 100644
+--- a/GeneralsMD/Code/GameEngine/Source/Common/GameEngine.cpp
++++ b/GeneralsMD/Code/GameEngine/Source/Common/GameEngine.cpp
+@@ -1035,6 +1035,26 @@ void GameEngine::execute()
+ 			_exit(0);
+ 		}
+ 
++#ifndef __EMSCRIPTEN_PTHREADS__
++		// Game Night single-threaded build: this tick runs on the page's main
++		// thread, where FrameRateLimit cannot sleep (it would spin and freeze
++		// the page). Instead skip requestAnimationFrame callbacks that arrive
++		// before the next frame is due, which keeps the engine's fps limit
++		// (and so the game speed) without blocking.
++		{
++			static double s_nextDue = 0.0;
++			const Int fps = TheFramePacer ? TheFramePacer->getActualFramesPerSecondLimit() : 0;
++			if (fps > 0 && fps < 1000)
++			{
++				const double now = emscripten_get_now();
++				const double period = 1000.0 / fps;
++				if (now + 2.0 < s_nextDue)
++					return;
++				s_nextDue = (now - s_nextDue > period) ? now + period : s_nextDue + period;
++			}
++		}
++#endif
++
+ 		try
+ 		{
+ 			self->update();
+@@ -1065,6 +1085,9 @@ void GameEngine::execute()
+ 
+ 		// Web housekeeping (IndexedDB userdata write-back; see WebMain.cpp).
+ 		gxWebPeriodic();
++
++		// Game Night: count engine frames so the page can show the real fps.
++		EM_ASM({ Module.gxFrames = (Module.gxFrames | 0) + 1; });
+ 	};
+ 	// fps=0 -> requestAnimationFrame; no infinite-loop simulation (the
+ 	// "unwind" trick would be swallowed by the catch(...) in WebMain).
+diff --git a/GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplay.cpp b/GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplay.cpp
+index edcd0bc..da7c946 100644
+--- a/GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplay.cpp
++++ b/GeneralsMD/Code/GameEngineDevice/Source/W3DDevice/GameClient/W3DDisplay.cpp
+@@ -73,6 +73,9 @@ static void drawFramerateBar();
+ #include "GameNetwork/NetworkInterface.h"
+ #include "Common/ModelState.h"
+ #include "Lib/BaseType.h"
++#ifdef __EMSCRIPTEN__
++#include <emscripten/html5.h>
++#endif
+ #include "W3DDevice/Common/W3DConvert.h"
+ #include "W3DDevice/GameClient/W3DAssetManager.h"
+ #include "W3DDevice/GameClient/W3DGameClient.h"
+@@ -559,6 +562,26 @@ static void SDL3_ApplyWindowModeForRenderConfig(Bool windowed, Int renderWidth,
+ 	extern SDL_Window* TheSDL3Window;
+ 	if (!TheSDL3Window) return;
+ 
++#ifdef __EMSCRIPTEN__
++	// Game Night: in a browser the "window" is the page's canvas, which the
++	// page always lays out over the whole browser viewport. Never switch SDL
++	// to fullscreen (that sizes the canvas to the monitor, which the page then
++	// squashes into the viewport: picture distorted, clicks off target) and
++	// never size it to the game resolution. Keep SDL's window equal to the
++	// canvas's on-screen size; the pillarbox pass fits the chosen resolution
++	// into it with the right aspect ratio, and the mouse mapping matches.
++	{
++		(void)windowed; (void)renderWidth; (void)renderHeight;
++		double cssW = 0.0, cssH = 0.0;
++		emscripten_get_element_css_size("#canvas", &cssW, &cssH);
++		SDL_SetWindowFullscreen(TheSDL3Window, false);
++		if (cssW >= 1.0 && cssH >= 1.0) {
++			SDL_SetWindowSize(TheSDL3Window, (int)cssW, (int)cssH);
++		}
++		return;
++	}
++#endif
++
+ 	if (!windowed) {
+ 		if (!SDL_SetWindowFullscreen(TheSDL3Window, false)) {
+ 			fprintf(stderr, "WARNING: SDL_SetWindowFullscreen(false) failed: %s\n", SDL_GetError());
+diff --git a/GeneralsMD/Code/Main/WebMain.cpp b/GeneralsMD/Code/Main/WebMain.cpp
+index e1fc655..6d6b814 100644
+--- a/GeneralsMD/Code/Main/WebMain.cpp
++++ b/GeneralsMD/Code/Main/WebMain.cpp
+@@ -52,6 +52,8 @@
+ #include <unistd.h>   // _exit(), chdir()
+ #include <sys/stat.h>
+ #include <dirent.h>   // userdata write-back walk
++#include <fcntl.h>    // open() for the lazy HTTP file entries
++#include <map>
+ 
+ // d3d8webgl: native display mode published before device creation.
+ extern "C" void d3d8webgl_set_native_mode(int w, int h);
+@@ -202,11 +204,14 @@ GameEngine *CreateGameEngine(void)
+  * MAIN_THREAD_EM_ASM blocks this pthread while the JS runs on the main
+  * thread; the copies via HEAPU8 are plain SharedArrayBuffer writes.
+  */
+-static bool PopulateFromIdb()
++static bool PopulateFromIdb(bool allowEmpty = false)
+ {
+ 	const int fileCount = MAIN_THREAD_EM_ASM_INT({
+ 		return (typeof window !== 'undefined' && window.gxFiles) ? window.gxFiles.length : 0;
+ 	});
++	if (fileCount == 0 && allowEmpty) {
++		return true;
++	}
+ 	if (fileCount == 0) {
+ 		fprintf(stderr, "FATAL: IndexedDB mode but window.gxFiles is empty - loader did not materialize assets\n");
+ 		return false;
+@@ -296,6 +301,11 @@ static void GxBackupUserdataDir(const std::string &dir, const std::string &rel)
+ 			GxBackupUserdataDir(full, relPath);
+ 			continue;
+ 		}
++		static std::map<std::string, std::pair<long long, long long> > s_seen;
++		const std::pair<long long, long long> stamp((long long)st.st_mtime, (long long)st.st_size);
++		auto seen = s_seen.find(full);
++		if (seen != s_seen.end() && seen->second == stamp) continue;
++		s_seen[full] = stamp;
+ 		FILE *fp = fopen(full.c_str(), "rb");
+ 		if (!fp) continue;
+ 		std::string bytes((size_t)st.st_size, '\0');
+@@ -362,6 +372,94 @@ extern "C" void gxWebPeriodic(void)
+ 	GxBackupUserdataDir("/opfs/userdata", "");
+ }
+ 
++/**
++ * getcwd() wrapper (linked with -Wl,--wrap=getcwd)
++ *
++ * WasmFS reports a directory inside a backend mounted with
++ * wasmfs_create_directory("/opfs") without the mount's own name: the
++ * working directory /opfs/GameData comes back as "//GameData", and /opfs
++ * itself as "/". The engine saves and restores its working directory around
++ * directory scans and saves, so the broken value would stick and every
++ * relative path (fonts/arial.ttf, Data/...) would stop resolving.
++ */
++extern "C" char *__real_getcwd(char *buf, size_t size);
++extern "C" char *__wrap_getcwd(char *buf, size_t size)
++{
++	char *r = __real_getcwd(buf, size);
++	if (r != nullptr && r[0] == '/' && r[1] == '/') {
++		const size_t len = strlen(r);
++		if (len + 5 < size) {
++			memmove(r + 5, r + 1, len); // includes the terminator
++			memcpy(r, "/opfs", 5);
++		}
++	}
++	return r;
++}
++
++/**
++ * PopulateFromHttp (Game Night, storage mode 2)
++ *
++ * Plain-http LAN hosting has neither OPFS nor threads, and the game data
++ * (about 2.2 GB) is too big to hold in memory. Instead every game file is
++ * created as an empty js-file-backend entry and its contents are replaced by
++ * a lazy object from the page (Module.gxHttpOpen) that has the two members the
++ * backend's read path uses: .length and .subarray(start, end). The page fills
++ * subarray() from fixed-size chunks fetched with synchronous XHR, so the
++ * browser's ordinary HTTP cache keeps them between visits.
++ */
++static bool PopulateFromHttp(backend_t backend)
++{
++	const int fileCount = EM_ASM_INT({
++		return (Module.gxHttpFiles && Module.gxHttpFiles.length) | 0;
++	});
++	if (fileCount == 0) {
++		fprintf(stderr, "FATAL: HTTP storage mode but Module.gxHttpFiles is empty\n");
++		return false;
++	}
++	fprintf(stderr, "INFO: mapping %d game files from the server...\n", fileCount);
++
++	// Note which backend file object each newly created entry gets.
++	EM_ASM({
++		var b = wasmFS$backends[$0];
++		if (!b.gxOrigAlloc) {
++			b.gxOrigAlloc = b.allocFile;
++			b.allocFile = function(file) { Module.gxLastAllocFile = file; return b.gxOrigAlloc(file); };
++		}
++	}, backend);
++
++	char pathBuf[1024];
++	for (int i = 0; i < fileCount; i++) {
++		EM_ASM({ stringToUTF8(Module.gxHttpFiles[$0].path, $1, $2); }, i, pathBuf, (int)sizeof(pathBuf));
++		std::string full = (strncmp(pathBuf, "GameDataGenerals/", 17) == 0)
++			? std::string("/opfs/") + pathBuf
++			: std::string("/opfs/GameData/") + pathBuf;
++		for (size_t p = strlen("/opfs/"); p < full.size(); p++) {
++			if (full[p] == '/') {
++				mkdir(full.substr(0, p).c_str(), 0777);
++			}
++		}
++		EM_ASM({ Module.gxLastAllocFile = 0; });
++		const int fd = open(full.c_str(), O_CREAT | O_WRONLY | O_EXCL, 0644);
++		if (fd < 0) {
++			fprintf(stderr, "FATAL: cannot create %s\n", full.c_str());
++			return false;
++		}
++		close(fd);
++		const int ok = EM_ASM_INT({
++			var f = Module.gxLastAllocFile;
++			if (!f) return 0;
++			wasmFS$JSMemoryFiles[f] = Module.gxHttpOpen($0);
++			return 1;
++		}, i);
++		if (!ok) {
++			fprintf(stderr, "FATAL: no backend file for %s\n", full.c_str());
++			return false;
++		}
++	}
++	fprintf(stderr, "INFO: game files mapped\n");
++	return true;
++}
++
+ /**
+  * MountGameStorage
+  *
+@@ -387,7 +485,11 @@ static bool MountGameStorage()
+ 
+ 	backend_t backend = nullptr;
+ 	if (mode == 0) {
++#ifdef __EMSCRIPTEN_PTHREADS__
+ 		backend = wasmfs_create_opfs_backend();
++#else
++		fprintf(stderr, "FATAL: OPFS storage needs the threaded build\n");
++#endif
+ 		if (backend == nullptr) {
+ 			fprintf(stderr, "FATAL: wasmfs_create_opfs_backend() failed (OPFS unavailable?)\n");
+ 			return false;
+@@ -407,7 +509,13 @@ static bool MountGameStorage()
+ 	}
+ 
+ 	s_gxIdbMode = (mode != 0);
+-	if (mode != 0) {
++	if (mode == 2) {
++		mkdir("/opfs/GameData", 0777);
++		mkdir("/opfs/userdata", 0777);
++		if (!PopulateFromHttp(backend) || !PopulateFromIdb(true)) {
++			return false;
++		}
++	} else if (mode != 0) {
+ 		mkdir("/opfs/GameData", 0777);
+ 		if (!PopulateFromIdb()) {
+ 			return false;
+@@ -435,7 +543,7 @@ static bool MountGameStorage()
+ 	}
+ 
+ 	fprintf(stderr, "INFO: game storage mounted at /opfs (%s; assets: /opfs/GameData, userdata: /opfs/userdata)\n",
+-	        mode == 0 ? "OPFS" : "IndexedDB via js-file backend");
++	        mode == 0 ? "OPFS" : (mode == 2 ? "HTTP (lazy) + IndexedDB saves" : "IndexedDB via js-file backend"));
+ 	return true;
+ }
+ 
+@@ -579,7 +687,13 @@ int main(int argc, char* argv[])
+ 		// wasm runtime (and this pthread) alive; NONE of the teardown below
+ 		// may run. Quit terminates from inside the loop tick (_exit).
+ 		fprintf(stderr, "INFO: main loop armed; keeping runtime alive\n");
++#ifdef __EMSCRIPTEN_PTHREADS__
+ 		emscripten_exit_with_live_runtime();
++#else
++		// Single-threaded build: returning from main keeps the runtime and the
++		// rAF main loop alive (EXIT_RUNTIME=0) and skips the teardown below.
++		return 0;
++#endif
+ 
+ 		fprintf(stderr, "INFO: GameMain() returned with code %d\n", exitcode);
+ 
+diff --git a/cmake/emscripten.cmake b/cmake/emscripten.cmake
+index 3983cb7..2983f23 100644
+--- a/cmake/emscripten.cmake
++++ b/cmake/emscripten.cmake
+@@ -27,9 +27,20 @@ message(STATUS "Configuring Emscripten (WebAssembly) build")
+ # provides all the POSIX headers GameSpy's _UNIX branch includes.
+ add_compile_definitions(_UNIX)
+ 
++# Game Night: plain-http LAN hosting. Browsers only expose SharedArrayBuffer
++# (needed for pthreads) on secure, cross-origin-isolated pages, so the default
++# here is a single-threaded build whose main loop runs on the page's main
++# thread. -DGX_WEB_THREADS=ON restores the upstream pthread/OPFS build.
++option(GX_WEB_THREADS "Build the pthread (SharedArrayBuffer) web engine" OFF)
++if(GX_WEB_THREADS)
++    set(GX_THREAD_FLAG -pthread)
++else()
++    set(GX_THREAD_FLAG)
++endif()
++
+ # Compile flags for every translation unit.
+ add_compile_options(
+-    -pthread
++    ${GX_THREAD_FLAG}
+     -fwasm-exceptions
+     # The 2003 codebase trips these on purpose in a few places; keep the build log usable.
+     -Wno-deprecated-declarations
+@@ -38,11 +49,13 @@ add_compile_options(
+ 
+ # Link flags for executables. Harmless for static archives (ignored).
+ add_link_options(
+-    -pthread
++    ${GX_THREAD_FLAG}
+     -fwasm-exceptions
+-    # Main loop runs blocking on a worker; sync OPFS + usleep() become legal.
+-    "SHELL:-s PROXY_TO_PTHREAD"
+-    "SHELL:-s PTHREAD_POOL_SIZE=8"
++    # WasmFS getcwd() drops the name of a backend mount point (/opfs/GameData
++    # reads back as //GameData), which breaks the engine's save/restore of the
++    # working directory and with it every relative path (fonts/, Data/...).
++    # WebMain.cpp puts the mount name back.
++    "SHELL:-Wl,--wrap=getcwd"
+     # Memory: assets stay in OPFS (not in the heap); the engine itself wants
+     # several hundred MB. wasm32 caps at 4GB.
+     "SHELL:-s ALLOW_MEMORY_GROWTH=1"
+@@ -51,9 +64,6 @@ add_link_options(
+     "SHELL:-s STACK_SIZE=4MB"
+     # Modern FS: required for the OPFS backend (wasmfs_create_opfs_backend).
+     "SHELL:-s WASMFS"
+-    # WebGL2 context created from the game pthread via OffscreenCanvas.
+-    "SHELL:-s OFFSCREENCANVAS_SUPPORT=1"
+-    "SHELL:-s OFFSCREENCANVASES_TO_PTHREAD=#canvas"
+     "SHELL:-s MAX_WEBGL_VERSION=2"
+     "SHELL:-s MIN_WEBGL_VERSION=2"
+     "SHELL:-s FULL_ES3=1"
+@@ -64,6 +74,17 @@ add_link_options(
+     "SHELL:-s EXPORTED_RUNTIME_METHODS=ccall,cwrap,callMain"
+ )
+ 
++if(GX_WEB_THREADS)
++    add_link_options(
++        # Main loop runs blocking on a worker; sync OPFS + usleep() become legal.
++        "SHELL:-s PROXY_TO_PTHREAD"
++        "SHELL:-s PTHREAD_POOL_SIZE=8"
++        # WebGL2 context created from the game pthread via OffscreenCanvas.
++        "SHELL:-s OFFSCREENCANVAS_SUPPORT=1"
++        "SHELL:-s OFFSCREENCANVASES_TO_PTHREAD=#canvas"
++    )
++endif()
++
+ if(RTS_BUILD_OPTION_DEBUG)
+     add_link_options(
+         "SHELL:-s ASSERTIONS=2"
+@@ -71,7 +92,9 @@ if(RTS_BUILD_OPTION_DEBUG)
+     )
+ else()
+     # Keep DWARF names out of release wasm but leave function names for stack traces.
+-    add_link_options(--profiling-funcs)
++    # -g0 overrides the -g that compilers.cmake adds to every Release build, so
++    # the wasm is fully optimized by binaryen and ships without DWARF.
++    add_link_options(-g0 --profiling-funcs)
+ endif()
+ 
+ # find_package must not wander into the macOS host system (Homebrew etc.).
+diff --git a/cmake/ffmpeg-emscripten.cmake b/cmake/ffmpeg-emscripten.cmake
+index ebafc6e..1045c79 100644
+--- a/cmake/ffmpeg-emscripten.cmake
++++ b/cmake/ffmpeg-emscripten.cmake
+@@ -64,7 +64,7 @@ ExternalProject_Add(ffmpeg_emscripten_build
+             --enable-demuxer=bink,mp3,wav
+             --enable-parser=mpegaudio
+             --enable-protocol=file
+-            "--extra-cflags=-pthread -O2"
++            "--extra-cflags=${GX_THREAD_FLAG} -O2"
+     BUILD_COMMAND ${EMSCRIPTEN_ROOT_PATH}/emmake make -j8
+     INSTALL_COMMAND ${EMSCRIPTEN_ROOT_PATH}/emmake make install
+     BUILD_BYPRODUCTS ${FFMPEG_EM_LIBS}

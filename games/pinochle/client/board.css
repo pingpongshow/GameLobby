@@ -1,0 +1,17 @@
+@import url('/games/_lib/cards.css');
+.pn-team { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+.pn-team.t0 { background: #56ccf2; }
+.pn-team.t1 { background: #f2994a; }
+.pn-suit { font-size: 1.1em; }
+.pn-suit.red { color: #e0434f; }
+.pn-trumpbtn { min-width: 120px; }
+.pn .hand-fan { --cw: clamp(40px, 8.5vw, 66px); }
+.pn .hand-card .pc { --cw: clamp(40px, 8.5vw, 66px); }
+.pn .hand-card { margin-left: calc(var(--cw) * -.45); }
+.pn .hand-card:first-child { margin-left: 0; }
+.pn-meld h3 { margin: 0 0 6px; font-size: 1rem; }
+.pn-mrow { display: grid; grid-template-columns: minmax(80px, 130px) 1fr auto; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.pn-items { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .85rem; }
+.pn-item { display: inline-flex; align-items: center; gap: 4px; }
+.pn-item .pc-row { gap: 2px; }
+.scoretable tr.mine td { font-weight: 700; }

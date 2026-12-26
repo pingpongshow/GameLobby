@@ -1,0 +1,51 @@
+/* Nine Men's Morris: a wooden board with inlaid lines, cream and walnut pieces. */
+.mm { display: grid; gap: 10px; }
+.mm-players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mm-player { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; align-items: center; column-gap: 8px; row-gap: 3px;
+  padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.mm-player.turn { box-shadow: 0 0 0 2px #c98a3a; }
+.mm-chip { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid #0003; display: inline-block; }
+.mm-chip.small { width: 9px; height: 9px; border-width: 1px; margin-right: 2px; }
+.mm-chip.light { background: #f4ead6; }
+.mm-chip.dark { background: #4a2a1a; }
+.mm-pname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.mm-pname i { font-weight: 400; color: var(--muted); }
+.mm-pname .off { color: #b4442a; }
+.mm-count { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.mm-hand { grid-column: 1 / -1; min-height: 10px; line-height: 0; }
+.mm-status { display: flex; align-items: center; gap: 8px; min-height: 2.6em; }
+.mm-msg { flex: 1; }
+.mm-wrap { width: min(100%, 70vh, 600px); margin: 0 auto; }
+.mm-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.mm-bg { fill: #d9b47c; stroke: #a87a45; stroke-width: 6; }
+.mm-line { stroke: #5b3a1e; stroke-width: 7; stroke-linecap: round; }
+.mm-mill { stroke-width: 18; stroke-linecap: round; opacity: .35; pointer-events: none; }
+.mm-mill.light { stroke: #fff6e0; }
+.mm-mill.dark { stroke: #3a1d0e; }
+.mm-trail { stroke: #e2584a; stroke-width: 6; stroke-dasharray: 2 12; stroke-linecap: round; pointer-events: none; }
+.mm-from { fill: none; stroke: #e2584a; stroke-width: 4; pointer-events: none; }
+.mm-taken { stroke: #e2584a; stroke-width: 7; stroke-linecap: round; pointer-events: none; }
+.mm-hit { fill: transparent; }
+.mm-dot { fill: #5b3a1e; pointer-events: none; }
+.mm-pt.target { cursor: pointer; }
+.mm-hint { fill: rgba(70, 140, 80, .75); stroke: #f4ead6; stroke-width: 3; pointer-events: none; }
+.mm-piece { transition: transform .25s ease-in-out; }
+.mm-piece .mm-ring { fill: transparent; }
+.mm-piece.light .mm-base { fill: #d8c9a8; stroke: #8a6a40; stroke-width: 2; }
+.mm-piece.light .mm-top { fill: #f4ead6; stroke: #cdb98f; stroke-width: 3; }
+.mm-piece.dark .mm-base { fill: #2e170b; stroke: #170a03; stroke-width: 2; }
+.mm-piece.dark .mm-top { fill: #4a2a1a; stroke: #6a412a; stroke-width: 3; }
+.mm-lastmark { fill: #e2584a; pointer-events: none; }
+.mm-piece.can { cursor: pointer; }
+.mm-piece.can .mm-ring { fill: rgba(70, 140, 80, .35); }
+.mm-piece.sel .mm-ring { fill: rgba(70, 140, 80, .85); }
+.mm-piece.rm { cursor: pointer; }
+.mm-piece.rm .mm-ring { fill: rgba(226, 88, 74, .45); stroke: #e2584a; stroke-width: 4; stroke-dasharray: 8 6; }
+
+/* Animation frames */
+.mm-piece > * { transform-box: fill-box; transform-origin: center; }
+.mm-piece.pop > * { animation: mm-pop .34s ease-in forwards; }
+.mm-piece.drop > * { animation: mm-drop .22s ease-out; }
+@keyframes mm-pop { 0% { transform: scale(1); opacity: 1; } 35% { transform: scale(1.18); } 100% { transform: scale(.2); opacity: 0; } }
+@keyframes mm-drop { from { transform: scale(1.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mm-piece, .mm-piece > * { transition: none !important; animation: none !important; } }

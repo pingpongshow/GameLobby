@@ -1,0 +1,45 @@
+@import url('/games/_lib/cards.css');
+/* Blackjack: a green felt table. */
+.bj { display: grid; gap: 12px; }
+.bj-felt { background: radial-gradient(ellipse at 50% 0%, #2f8a5f, #1d6a43 60%, #154f32); border-radius: 18px; padding: 16px; color: #f3efe4; box-shadow: inset 0 0 0 6px #5a3520, 0 6px 18px rgba(0,0,0,.25); display: grid; gap: 14px; }
+.bj-dealer { display: grid; justify-items: center; gap: 6px; --cw: 60px; }
+.bj-dealer .pc-row { --cw: 60px; }
+.bj-label { font-weight: 600; }
+.bj-round { font-size: .8rem; opacity: .75; }
+.bj-empty { opacity: .7; font-style: italic; padding: 30px 0; }
+.bj-msg { text-align: center; min-height: 1.5em; }
+.bj-seats { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.bj-seat { background: rgba(0,0,0,.18); border-radius: 12px; padding: 8px 10px; display: grid; gap: 6px; align-content: start; border: 2px solid transparent; }
+.bj-seat.turn { border-color: #f2c94c; }
+.bj-seat.me { background: rgba(0,0,0,.28); }
+.bj-seat.out { opacity: .55; }
+.bj-pname { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bj-pname i { font-weight: 400; opacity: .8; }
+.bj-pname .off { color: #ffb4a0; }
+.bj-chips { display: flex; gap: 8px; align-items: center; }
+.bj-st { font-size: .8rem; opacity: .8; }
+.bj-hand { --cw: 46px; padding: 4px; border-radius: 8px; }
+.bj-hand .pc { --cw: 46px; }
+.bj-hand.active { background: rgba(242, 201, 76, .22); }
+.bj-hinfo { font-size: .85rem; margin-top: 4px; }
+.bj-controls { min-height: 48px; }
+.bj-bet, .bj-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+.bj-amount { font-size: 1.1rem; min-width: 90px; }
+.bj-chip { width: 52px; height: 52px; border-radius: 50%; border: 4px dashed rgba(255,255,255,.75); color: #fff; font: 700 14px system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.bj-chip:disabled { opacity: .35; cursor: default; }
+.bj-chip.c10 { background: #2d5fa8; }
+.bj-chip.c25 { background: #2f8a3f; }
+.bj-chip.c100 { background: #1d1d22; }
+.bj-chip.c500 { background: #7b3fa0; }
+.bj-acts .btn { min-width: 84px; }
+.bj-lr h3 { margin-bottom: 8px; }
+.bj-lrrow { display: flex; align-items: center; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap; }
+.bj-lrrow > span:first-child { min-width: 90px; font-weight: 600; }
+.bj-lrrow .pc-row.small { --cw: 30px; gap: 3px; }
+.bj-lrrow .pc-row.small .pc { --cw: 30px; }
+.bj-lrrow .pc-row.small .pc > * { display: none; }
+.bj-lrrow .pc-row.small .pc::after { content: attr(aria-label); position: absolute; inset: 0; display: grid; place-items: center; font: 700 12px system-ui, sans-serif; }
+.bj-net { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bj-net.up { color: #2f8a3f; }
+.bj-net.down { color: #b4442a; }
+.o-blackjack { color: #c9a227; }

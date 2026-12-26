@@ -1,0 +1,41 @@
+/* Pachisi: a cream cross on a dark wood board, four bright yards. */
+.pz { display: grid; gap: 10px; }
+.pz-players { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.pz-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card);
+  border: 1px solid var(--line); border-left: 5px solid var(--pz); min-width: 0; }
+.pz-player.turn { box-shadow: 0 0 0 2px var(--pz); }
+.pz-player.resigned { opacity: .5; }
+.pz-chip { width: 16px; height: 16px; border-radius: 50%; background: var(--pz); flex: none; border: 2px solid #0003; }
+.pz-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.pz-pname i { font-weight: 400; color: var(--muted); }
+.pz-pname .off { color: #b4442a; }
+.pz-score { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pz-score small { font-weight: 400; color: var(--muted); }
+.pz-status { display: flex; align-items: center; gap: 10px; min-height: 2.8em; }
+.pz-die { flex: none; display: inline-flex; min-width: 34px; }
+.pz-msg { flex: 1; }
+.pz-wrap { width: min(100%, 72vh, 620px); margin: 0 auto; }
+.pz-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pz-bg { fill: #6b4a2e; }
+.pz-yard { opacity: .9; }
+.pz-yard.unused { opacity: .3; }
+.pz-yardin { fill: #f7f0df; }
+.pz-spot { fill: none; stroke-width: 3; opacity: .55; }
+.pz-sq { fill: #f7f0df; stroke: #8a7556; stroke-width: 1.5; }
+.pz-col { stroke: #8a7556; stroke-width: 1.5; opacity: .85; }
+.pz-safe { fill: none; stroke: #8a7556; stroke-width: 3; }
+.pz-arrow { stroke-width: 5; stroke-linecap: round; opacity: .8; }
+.pz-centre { stroke: #6b4a2e; stroke-width: 2; }
+.pz-pawn .pz-body { stroke: rgba(0, 0, 0, .55); stroke-width: 2.5; }
+.pz-pawn .pz-dot { fill: #fff; opacity: .75; pointer-events: none; }
+.pz-pawn.lastmoved .pz-body { stroke: #fff; stroke-width: 3.5; }
+.pz-pawn.can { cursor: pointer; }
+.pz-halo { fill: rgba(255, 222, 89, .55); stroke: #ffde59; stroke-width: 3; animation: pz-pulse 1.1s ease-in-out infinite alternate; }
+@keyframes pz-pulse { from { opacity: .5; } to { opacity: 1; } }
+.pz-from { fill: none; stroke-width: 3; stroke-dasharray: 4 4; pointer-events: none; }
+.pz-bigdie { cursor: pointer; }
+.pz-bigdie rect { fill: #fffdf8; stroke: #222; stroke-width: 3; }
+.pz-bigdie text { font: 700 15px system-ui, sans-serif; text-anchor: middle; fill: #222; }
+@media (prefers-reduced-motion: reduce) { .pz-halo { animation: none; } }
+
+.pz-dieroll { display: inline-block; }

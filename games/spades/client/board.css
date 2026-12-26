@@ -1,0 +1,6 @@
+@import url('/games/_lib/cards.css');
+.sp-team { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+.sp-team.t0 { background: #56ccf2; }
+.sp-team.t1 { background: #f2994a; }
+.sp-bid { min-width: 44px; }
+.scoretable tr.mine td { font-weight: 700; }

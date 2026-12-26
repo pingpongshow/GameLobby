@@ -1,0 +1,4 @@
+@import url('/games/_lib/cards.css');
+.hr2-taken { color: #ffb4a0; font-weight: 700; }
+.hr2-recv { display: inline-flex; gap: 3px; align-items: center; margin-left: 6px; }
+.hr2-recv .pc.mini { --cw: 26px; }

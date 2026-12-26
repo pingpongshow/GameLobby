@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Source &amp; licence · Zero Hour</title>
+<link rel="icon" href="icon.svg">
+<style>
+  body { margin: 0; padding: 16px; background: #0e1114; color: #e9e6dc; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; }
+  a { color: #e0a63a; }
+  code { background: #171c21; padding: 0 5px; border-radius: 4px; word-break: break-all; }
+  h1 { font-size: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">← Zero Hour</a></p>
+  <h1>Source code and licence</h1>
+  <p>The game engine on this server is free software: a community WebAssembly port of the
+    <b>Command &amp; Conquer Generals / Zero Hour</b> source code that Electronic Arts released under the
+    <b>GNU General Public License v3</b>, with EA's additional terms. It is a modified version, not the original program.
+    It is not affiliated with, sponsored by or endorsed by Electronic Arts. "Command &amp; Conquer" is a trademark of Electronic Arts Inc.</p>
+  <ul>
+    <li>Upstream port: <a id="repo" href="https://github.com/blezzedtop-ui/Generals-WebAssembly">blezzedtop-ui/Generals-WebAssembly</a>,
+      commit <code id="sha">c19f156f02d6416dfd98070d044eb8203de04e5f</code></li>
+    <li>Game Night changes to it: <a href="source/game-night.patch">game-night.patch</a></li>
+    <li>Complete source of the engine as built here (upstream commit with the patch applied):
+      <a href="source/engine-source.tar.gz">engine-source.tar.gz</a></li>
+    <li>Licence text, including EA's additional terms: <a href="source/LICENSE.md">LICENSE.md</a></li>
+  </ul>
+  <p>The game data (maps, art, sound, video) is not part of this software. It comes from the owner's own copy of the game
+    and is served only to browsers on this home network.</p>
+  <p>The engine was built with Emscripten and links third-party libraries fetched at build time (SDL3, FFmpeg, FreeType and others)
+    under their own licences; see the <code>cmake/</code> files in the source archive for exact versions.</p>
+</main>
+<script>
+  fetch('engine/build.json', { cache: 'no-cache' }).then((r) => r.json()).then((b) => {
+    if (b.engineSha) document.getElementById('sha').textContent = b.engineSha;
+    if (b.engineRepo) { const a = document.getElementById('repo'); a.href = b.engineRepo; a.textContent = b.engineRepo.replace('https://github.com/', ''); }
+  }).catch(() => {});
+</script>
+</body>
+</html>

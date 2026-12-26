@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero Hour · Game Night</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+<canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+
+<div id="gx-overlay">
+  <div class="panel">
+    <a class="back" id="hub-link" href="/">← Game Night</a>
+    <h1>Command &amp; Conquer<br><span>Generals: Zero Hour</span></h1>
+    <p class="sub">The original game engine, running in your browser from this server.</p>
+
+    <div id="checks"></div>
+
+    <label class="field">Your name on the network
+      <input id="name" maxlength="12" autocomplete="nickname" placeholder="Commander">
+    </label>
+
+    <div class="row">
+      <label class="field small">Frame rate
+        <select id="fps">
+          <option value="30">30 fps (original)</option>
+          <option value="60">60 fps (smoother, logic stays 30)</option>
+        </select>
+      </label>
+      <label class="field small">Network room
+        <input id="room" maxlength="24" placeholder="lan">
+      </label>
+    </div>
+
+    <button id="play" class="play" disabled>Checking…</button>
+
+    <div id="progress" hidden>
+      <div class="bar"><i id="bar"></i></div>
+      <div id="detail"></div>
+    </div>
+    <div id="error" class="error" hidden></div>
+
+    <details class="help">
+      <summary>How to play</summary>
+      <ul>
+        <li><b>Skirmish vs the computer:</b> Solo Play → Skirmish.</li>
+        <li><b>With other people here:</b> everyone opens this page and presses Play, then
+          <b>Multiplayer → Network</b>. One player chooses <b>Create Game</b>; the others see it in the list and <b>Join</b>.
+          Everyone in the same room (default <code>lan</code>) is on one virtual LAN.</li>
+        <li>The first start reads game files from the server as needed (about 1–2 minutes); later starts come from the browser's cache.</li>
+        <li>Loading a map freezes the picture until the map is ready. That's normal.</li>
+        <li>Desktop Chrome, Edge or Firefox with a mouse and keyboard. Phones and tablets aren't supported.</li>
+      </ul>
+    </details>
+    <p class="legal">Engine: GPL-3.0 community WebAssembly port of EA's source release, with Game Night changes.
+      <a href="source.html">Source &amp; licence</a>. Game data is your own copy, served only on this network.
+      Not affiliated with or endorsed by Electronic Arts.</p>
+  </div>
+</div>
+
+<div id="gx-mp" hidden>
+  <b>Virtual LAN</b> <span id="mp-room"></span>
+  <ul id="mp-peers"></ul>
+  <small>Everyone here sees each other's games under Network.</small>
+</div>
+<div id="gx-stats" hidden></div>
+
+<script src="engine/netbridge.js"></script>
+<script src="engine/game.js"></script>
+<script src="launcher.js"></script>
+</body>
+</html>

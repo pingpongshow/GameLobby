@@ -1,0 +1,31 @@
+/* Shared domino tile faces (see dominoes-ui.js). Size with --dw (the short side) on any ancestor. */
+.dm-tile {
+  position: relative; display: inline-block; flex: none; box-sizing: border-box; vertical-align: middle;
+  background: #fffdf8; border: 1px solid #b9b2a2; border-radius: calc(var(--dw, 26px) * .16);
+  box-shadow: 0 1px 2px rgba(0,0,0,.3), inset 0 -2px 0 rgba(0,0,0,.08);
+  user-select: none; -webkit-user-select: none;
+}
+.dm-tile.h { width: calc(var(--dw, 26px) * 2); height: var(--dw, 26px); }
+.dm-tile.v { width: var(--dw, 26px); height: calc(var(--dw, 26px) * 2); }
+.dm-tile svg { display: block; width: 100%; height: 100%; }
+.dm-tile svg line { stroke: #9a9282; stroke-width: 4; }
+.dm-tile.back { background: repeating-linear-gradient(45deg, #2d4f8a 0 4px, #24427a 4px 8px); border: 2px solid #fffdf8; box-shadow: 0 0 0 1px #b9b2a2; }
+.dm-tile.sel { outline: 3px solid #f2c94c; outline-offset: 1px; }
+.dm-tile.hint { box-shadow: 0 0 0 3px rgba(242, 201, 76, .85); }
+.dm-tile.dim { filter: brightness(.7) saturate(.6); }
+.dm-tile.new { animation: dm-in .25s ease-out; }
+@keyframes dm-in { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dm-tile.new { animation: none; } }
+.dm-backs { display: inline-flex; --dw: 12px; }
+.dm-backs .dm-tile { border-width: 1px; }
+.dm-backs .dm-tile + .dm-tile { margin-left: -6px; }
+
+/* Your hand: a wrapping row of tappable tiles. */
+.dm-hand { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 8px 4px; --dw: clamp(24px, 6.5vw, 34px); }
+.dm-hand button { padding: 0; border: 0; background: none; cursor: default; transition: transform .12s; border-radius: 6px; }
+.dm-hand button.can { cursor: pointer; }
+.dm-hand button.can .dm-tile { box-shadow: 0 0 0 2px rgba(242, 201, 76, .7); }
+.dm-hand button.can:hover { transform: translateY(-4px); }
+.dm-hand button.picked { transform: translateY(-10px); }
+.dm-hand button.picked .dm-tile { outline: 3px solid #f2c94c; outline-offset: 1px; }
+.dm-hand button.dim .dm-tile { filter: brightness(.7) saturate(.6); }

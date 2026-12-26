@@ -1,0 +1,24 @@
+@import url('/games/_lib/cards.css');
+/* Solitaire: green baize, seven columns. Card width scales with the screen. */
+.sl { display: grid; gap: 10px; }
+.sl-bar { display: flex; align-items: center; gap: 10px; }
+.sl-msg { flex: 1; }
+.sl-table { --cw: min(12.2vw, 86px); background: radial-gradient(ellipse at 50% 0%, #2f7a55, #1d5a3e); border-radius: 16px; padding: clamp(8px, 2vw, 16px);
+  box-shadow: inset 0 0 0 4px rgba(0,0,0,.15); display: grid; gap: calc(var(--cw) * .3); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.sl-table .pc { --cw: min(12.2vw, 86px); cursor: pointer; }
+.sl-top, .sl-cols { display: grid; grid-template-columns: repeat(7, var(--cw)); justify-content: space-between; }
+.sl-top { height: calc(var(--cw) * 1.4); }
+.sl-stock, .sl-found, .sl-slot { position: relative; width: var(--cw); height: calc(var(--cw) * 1.4); border-radius: calc(var(--cw) * .1); border: 2px dashed rgba(255,255,255,.25); display: grid; place-items: center; cursor: pointer; }
+.sl-stock .pc { position: absolute; inset: -2px; }
+.sl-n { position: absolute; bottom: -2px; right: 2px; color: #fff; font: 700 12px system-ui, sans-serif; text-shadow: 0 1px 2px #000; pointer-events: none; }
+.sl-empty { color: rgba(255,255,255,.6); font-size: calc(var(--cw) * .5); }
+.sl-waste { position: relative; grid-column: span 2; height: calc(var(--cw) * 1.4); }
+.sl-wcard { position: absolute; top: 0; }
+.sl-gap { display: none; }
+.sl-founds { grid-column: 4 / span 4; display: grid; grid-template-columns: repeat(4, var(--cw)); justify-content: space-between; }
+.sl-found .pc { position: absolute; inset: -2px; }
+.sl-suit { font-size: calc(var(--cw) * .5); color: rgba(0,0,0,.35); }
+.sl-suit.red { color: rgba(140, 20, 30, .45); }
+.sl-col { position: relative; min-height: calc(var(--cw) * var(--h)); }
+.sl-c { position: absolute; left: 0; }
+.sl-slot { cursor: default; }

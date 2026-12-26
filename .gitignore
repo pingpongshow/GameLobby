@@ -1,0 +1,14 @@
+node_modules/
+data/
+.DS_Store
+# Zero Hour: never commit game data, packed assets, certificates or engine builds
+zerohour/gamedata/
+zerohour/assets/
+zerohour/certs/
+zerohour/build/
+zerohour/engine-src/
+*.big
+*.bik
+build.data
+build.data.meta.json
+*.7z

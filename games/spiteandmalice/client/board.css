@@ -1,0 +1,35 @@
+@import url('/games/_lib/cards.css');
+.sm { grid-template-columns: minmax(0, 1fr); }
+.sm-table { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px; --cw: clamp(40px, 11vw, 60px); }
+.sm-table .pc { --cw: clamp(40px, 11vw, 60px); }
+.sm-side { display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.sm-row { display: flex; gap: 10px; align-items: flex-start; justify-content: center; max-width: 100%; }
+.sm-payoff { display: grid; justify-items: center; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(0,0,0,.18); }
+.sm-payoff small, .sm-payoff b { font-size: .72rem; }
+.sm-discs { display: flex; gap: 4px; min-width: 0; }
+.sm-disc { position: relative; display: flex; flex-direction: column; align-items: center; min-width: calc(var(--cw) + 4px);
+  min-height: calc(var(--cw) * 1.4 + 4px); padding: 2px; border-radius: 8px; background: rgba(0,0,0,.12); }
+.sm-disc .pc.sm-under { margin-bottom: calc(var(--cw) * -1.4 + 16px); }
+.sm-disc small { position: absolute; top: -2px; right: 2px; font-size: .65rem; }
+.sm-disc.target { box-shadow: 0 0 0 2px #f2c94c; cursor: pointer; }
+.sm-slot { display: grid; place-items: center; width: var(--cw); height: calc(var(--cw) * 1.4); border: 2px dashed rgba(255,255,255,.3);
+  border-radius: calc(var(--cw) * .1); box-sizing: border-box; font: 700 .9rem system-ui, sans-serif; color: rgba(255,255,255,.4); }
+.sm-src { padding: 0; border: 0; background: none; cursor: pointer; border-radius: calc(var(--cw) * .1); }
+.sm-src .pc { box-shadow: 0 0 0 2px rgba(242, 201, 76, .55); }
+.sm-src.picked .pc { outline: 3px solid #f2c94c; outline-offset: 1px; transform: translateY(-4px); }
+.sm-centre { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 6px 0;
+  border-top: 1px solid rgba(255,255,255,.15); border-bottom: 1px solid rgba(255,255,255,.15); }
+.sm-builds { display: flex; gap: 6px; }
+.sm-build { display: grid; justify-items: center; gap: 2px; padding: 3px; border: 0; border-radius: 10px; background: rgba(0,0,0,.15);
+  color: inherit; font: inherit; cursor: default; }
+.sm-build.target { box-shadow: 0 0 0 3px #f2c94c; cursor: pointer; }
+.sm-build small { font-size: .62rem; opacity: .9; white-space: nowrap; }
+.sm-as { color: #f2c94c; font-weight: 700; }
+.sm-stock { position: relative; display: grid; justify-items: center; gap: 2px; }
+.sm-stock > span { position: absolute; top: calc(var(--cw) * .5); font: 700 12px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px #000; }
+.sm-stock small { font-size: .65rem; }
+.sm-fan { --cw: clamp(48px, 12vw, 70px); }
+.sm .sm-fan .hand-card .pc { --cw: clamp(48px, 12vw, 70px); }
+.sm .sm-fan .hand-card { margin-left: calc(var(--cw) * -.2); }
+.sm .sm-fan .hand-card:first-child { margin-left: 0; }
+@media (max-width: 420px) { .sm-table, .sm-table .pc { --cw: 40px; } .sm-builds { gap: 4px; } .sm-row { gap: 6px; } }

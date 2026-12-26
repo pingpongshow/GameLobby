@@ -1,0 +1,78 @@
+@import url('/games/_lib/cards.css');
+/* Baccarat: bead road, a burgundy table with Player and Banker hands, betting areas. Everything is under .bc. */
+.bc { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.bc-roadwrap { display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); }
+.bc-road { display: grid; grid-auto-flow: column; grid-template-rows: repeat(6, 22px); grid-auto-columns: 22px; gap: 2px; overflow-x: auto;
+  padding: 4px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-height: 146px; justify-content: start; }
+.bc-bead { position: relative; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 700 11px system-ui, sans-serif; }
+.bc-bead.P { background: #2d5fa8; }
+.bc-bead.B { background: #b3202c; }
+.bc-bead.T { background: #2f8a3f; }
+.bc-bead.latest { box-shadow: 0 0 0 2px #f2c94c; }
+.bc-bead i { position: absolute; width: 6px; height: 6px; border-radius: 50%; border: 1px solid #fff; }
+.bc-bead i.pp { left: -1px; bottom: -1px; background: #2d5fa8; }
+.bc-bead i.bp { right: -1px; top: -1px; background: #b3202c; }
+.bc-empty { grid-row: 1 / span 6; grid-column: 1 / span 12; align-self: center; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.bc-tally { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: .85rem; }
+.bc-t { padding: 1px 8px; border-radius: 10px; color: #fff; font-weight: 700; }
+.bc-t.P { background: #2d5fa8; }
+.bc-t.B { background: #b3202c; }
+.bc-t.T { background: #2f8a3f; }
+.bc-shoe { margin-left: auto; color: var(--muted); }
+.bc-felt { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); padding: 12px; border-radius: 18px; color: #f6ede6;
+  background: radial-gradient(ellipse at 50% 0%, #8e2a4c, #6b1a36 65%, #4f1227); box-shadow: inset 0 0 0 5px #3a0d1d, 0 6px 18px rgba(0,0,0,.25); }
+.bc-hands { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.bc-hand { display: grid; justify-items: center; gap: 6px; padding: 8px 4px; border-radius: 12px; background: rgba(0,0,0,.18); border: 2px solid transparent; min-height: 120px; align-content: start; --cw: 50px; }
+.bc-hand .pc { --cw: 50px; }
+.bc-hand.player .bc-hlab { color: #9cc3ff; }
+.bc-hand.banker .bc-hlab { color: #ffaaa8; }
+.bc-hand.won { border-color: #f2c94c; background: rgba(242,201,76,.16); }
+.bc-hand.tied { border-color: #6fcf97; }
+.bc-hlab { font-weight: 700; }
+.bc-tot { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #1d1d22; margin-left: 4px; }
+.bc-tot:empty { display: none; }
+.bc-win { color: #f2c94c; }
+.bc-wait { opacity: .65; font-style: italic; padding: 24px 0; font-size: .9rem; }
+.bc-vs { font-size: .9rem; opacity: .8; text-align: center; }
+.bc-msg { text-align: center; min-height: 1.5em; }
+.bc-spots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.bc-spot { position: relative; grid-column: span 2; min-width: 0; min-height: 56px; padding: 6px 4px 20px; border: 2px solid rgba(255,255,255,.5); border-radius: 10px;
+  background: rgba(0,0,0,.12); color: #fff; display: grid; justify-items: center; align-content: start; gap: 2px; font: 700 clamp(12px, 3.4vw, 16px) system-ui, sans-serif; cursor: default; }
+.bc-spot.bc-player, .bc-spot.bc-banker { grid-column: span 3; min-height: 70px; font-size: clamp(15px, 4.4vw, 20px); }
+.bc-spot.bc-player { background: rgba(45,95,168,.45); }
+.bc-spot.bc-banker { background: rgba(179,32,44,.45); }
+.bc-spot.bc-tie { background: rgba(47,138,63,.35); }
+.bc-pay { font: 500 clamp(9px, 2.4vw, 11px) system-ui, sans-serif; opacity: .85; }
+.bc-spots.live .bc-spot { cursor: pointer; }
+.bc-spots.live .bc-spot:hover { box-shadow: inset 0 0 0 2px #f2c94c; }
+.bc-spot.hit { box-shadow: inset 0 0 0 3px #f2c94c, 0 0 10px #f2c94c; }
+.bc-mychip { position: absolute; right: 3px; bottom: 3px; min-width: 24px; height: 24px; padding: 0 3px; border-radius: 12px; background: var(--sc); color: #1d1d22;
+  border: 2px dashed #fff; font: 800 10px system-ui, sans-serif; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.bc-dots { position: absolute; left: 4px; bottom: 5px; display: flex; gap: 2px; }
+.bc-dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid #fff; }
+.bc-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.bc-chipsel { display: flex; gap: 8px; }
+.bc-chip { width: 46px; height: 46px; border-radius: 50%; border: 4px dashed rgba(255,255,255,.75); color: #fff; font: 700 14px system-ui, sans-serif; cursor: pointer; opacity: .6; }
+.bc-chip.on { opacity: 1; transform: translateY(-3px); box-shadow: 0 0 0 3px #f2c94c; }
+.bc-chip.c5 { background: #8a8f98; }
+.bc-chip.c25 { background: #2f8a3f; }
+.bc-chip.c100 { background: #1d1d22; }
+.bc-chip.c500 { background: #7b3fa0; }
+.bc-btns { display: flex; gap: 8px; }
+.bc-players { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.bc-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.bc-player.turn { box-shadow: 0 0 0 2px #c9a227; }
+.bc-sc { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.bc-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.bc-pname i { font-weight: 400; color: var(--muted); }
+.bc-st { font-size: .8rem; color: var(--muted); }
+.bc-lr h3 { margin-bottom: 8px; }
+.bc-lrrow { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap; }
+.bc-lrbets { display: flex; gap: 6px; flex-wrap: wrap; font-size: .85rem; }
+.bc-lrbets .win { color: #2f8a3f; font-weight: 700; }
+.bc-lrbets .lose { color: var(--muted); text-decoration: line-through; }
+.bc-lrbets .push { color: var(--muted); font-style: italic; }
+.bc-net { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bc-net.up { color: #2f8a3f; }
+.bc-net.down { color: #b4442a; }
+@media (max-width: 420px) { .bc-hand, .bc-hand .pc { --cw: 40px; } .bc-chip { width: 42px; height: 42px; } }

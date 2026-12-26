@@ -1,0 +1,28 @@
+@import url('/games/_lib/cards.css');
+.gr-felt { padding: 14px; display: grid; gap: 12px; justify-items: center; }
+.gr-opp, .gr-me { display: grid; justify-items: center; gap: 6px; }
+.gr-mid { display: grid; grid-template-columns: auto auto; gap: 18px; justify-items: center; align-items: center; --cw: clamp(50px, 10vw, 70px); }
+.gr-mid .tt-info { grid-column: span 2; }
+.gr-mid .pc { --cw: clamp(50px, 10vw, 70px); }
+.gr-stock, .gr-pile { position: relative; background: none; border: 2px dashed rgba(255,255,255,.3); border-radius: 10px; padding: 0;
+  width: calc(var(--cw) + 4px); height: calc(var(--cw) * 1.4 + 4px); cursor: pointer; color: #fff; }
+.gr-stock:disabled, .gr-pile:disabled { cursor: default; }
+.gr-stock:not(:disabled), .gr-pile:not(:disabled) { box-shadow: 0 0 0 3px #f2c94c; }
+.gr-stock > span:last-child, .gr-pile > span:last-child { position: absolute; right: 4px; bottom: 2px; font: 700 12px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px #000; }
+.gr-empty { font-size: .8rem; opacity: .7; }
+.gr-handbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .95rem; }
+.gr-sort { display: inline-flex; gap: 4px; align-items: center; }
+.gr-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
+.gr-group { display: grid; justify-items: center; border-radius: 10px; padding: 2px 4px 4px; }
+.gr-group small { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; opacity: .7; }
+.gr-group.meld { background: rgba(46, 125, 107, .16); }
+.gr-group.dead { background: rgba(194, 35, 47, .08); }
+.gr-group .hand-fan { --cw: clamp(40px, 8.5vw, 64px); padding-top: 10px; }
+.gr-group .hand-card .pc { --cw: clamp(40px, 8.5vw, 64px); }
+.gr-new .pc { box-shadow: 0 0 0 2px #56ccf2; }
+.gr-show { display: grid; grid-template-columns: minmax(80px, 130px) 1fr auto; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.gr-showcards { display: flex; flex-wrap: wrap; gap: 6px; }
+.gr-mm { display: inline-flex; gap: 2px; padding: 2px; border-radius: 6px; background: rgba(46, 125, 107, .14); }
+.gr-mm.dead { background: rgba(194, 35, 47, .12); }
+.gr-mm.laid { background: rgba(242, 201, 76, .3); }
+.gr-reveal { gap: 2px; }

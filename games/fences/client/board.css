@@ -1,0 +1,35 @@
+/* Fences: a slate board with pale squares, deep grooves and wooden walls tinted by their owner. */
+.fn { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.fn-players { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.fn-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.fn-player.turn { box-shadow: 0 0 0 2px var(--pc); }
+.fn-player.out { opacity: .5; }
+.fn-chip { width: 16px; height: 16px; border-radius: 50%; flex: none; background: var(--pc); border: 2px solid #0003; }
+.fn-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.fn-pname i { font-weight: 400; color: var(--muted); }
+.fn-pname .off { color: #b4442a; }
+.fn-stat { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fn-status { display: flex; align-items: center; gap: 8px; min-height: 2.6em; }
+.fn-msg { flex: 1; min-width: 0; }
+.fn-bad { color: #c0392b; font-weight: 600; }
+.fn-wallbar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.fn-wallbar[hidden] { display: none; }
+.fn-wrap { width: min(100%, 72vh, 600px); margin: 0 auto; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.fn-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.fn-bg { fill: #3c4a55; }
+.fn-goal { opacity: .85; }
+.fn-cell { fill: #dfe5e8; }
+.fn-cell.from { fill: #c9d2d7; }
+.fn-cell.target { fill: #f7f3d8; stroke: #e0b43a; stroke-width: 2; }
+.fn-dot { opacity: .55; pointer-events: none; }
+.fn-wall { fill: #b98a52; stroke: var(--wc); stroke-width: 2.5; }
+.fn-wall.last { fill: #d8a866; }
+.fn-preview { fill: var(--wc); opacity: .6; stroke: #fff; stroke-width: 2; stroke-dasharray: 5 3; pointer-events: none; }
+.fn-preview.bad { fill: #c0392b; opacity: .5; }
+.fn-pawn { pointer-events: none; }
+.fn-pawn circle:first-child { stroke: rgba(0,0,0,.45); stroke-width: 2; }
+.fn-pawn.turn circle:first-child { stroke: #fff; stroke-width: 3; }
+.fn-shine { fill: #fff; opacity: .35; }
+.fn-pawn.pop > circle, .fn-wall.pop { transform-box: fill-box; transform-origin: center; animation: fn-pop .25s ease-out; }
+@keyframes fn-pop { from { transform: scale(1.35); opacity: .3; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fn-pawn.pop > circle, .fn-wall.pop { animation: none !important; } }

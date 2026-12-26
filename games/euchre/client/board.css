@@ -1,0 +1,13 @@
+@import url('/games/_lib/cards.css');
+.eu-team { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+.eu-team.t0 { background: #56ccf2; }
+.eu-team.t1 { background: #f2994a; }
+.eu-suit { font-size: 1.15em; line-height: 1; }
+.eu-suit.red { color: #e0303d; }
+.plate .eu-suit.red, .tt-info .eu-suit.red { color: #ff8a8a; }
+.eu-up { display: flex; justify-content: center; margin-top: 4px; --cw: 44px; }
+.eu-up .pc { --cw: 44px; }
+.eu-call { min-width: 56px; font-size: 1.2rem; }
+.eu-call .eu-suit.red { color: #c2232f; }
+.eu-alone.on { border-color: #f2c94c; background: rgba(242, 201, 76, .18); }
+.eu .scoretable tr.mine td { font-weight: 700; }

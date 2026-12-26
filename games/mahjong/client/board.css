@@ -1,0 +1,64 @@
+/* Mahjong: tiles are drawn with CSS and text only. Size with --tw on any ancestor. */
+.mj { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; --tw: 24px; }
+.mj-t {
+  position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; flex: none;
+  width: var(--tw); height: calc(var(--tw) * 1.36); box-sizing: border-box; border-radius: calc(var(--tw) * .16);
+  background: linear-gradient(#fffdf6, #f1ead8); border: 1px solid #b9ae92; border-bottom: calc(var(--tw) * .1) solid #2f7a5f;
+  color: #222; font-family: system-ui, "Hiragino Sans", "Noto Sans CJK SC", sans-serif; line-height: 1; user-select: none; -webkit-user-select: none;
+  vertical-align: middle; gap: calc(var(--tw) * .04);
+}
+.mj-t b { font-size: calc(var(--tw) * .52); font-weight: 800; }
+.mj-t i { font-size: calc(var(--tw) * .3); font-style: normal; font-weight: 700; }
+.mj-t.s-d i { color: #1f5fae; } .mj-t.s-d b { color: #173e70; }
+.mj-t.s-b i { color: #1d7a3c; } .mj-t.s-b b { color: #155a2c; }
+.mj-t.s-c i { color: #b3202c; } .mj-t.s-c b { color: #222; }
+.mj-t.wind b { color: #23262d; font-size: calc(var(--tw) * .5); }
+.mj-t.wind i { color: #6b6455; }
+.mj-t.dr-R b { color: #c21f2b; font-size: calc(var(--tw) * .62); }
+.mj-t.dr-G b { color: #18803a; font-size: calc(var(--tw) * .62); }
+.mj-t.dr-W u { display: block; width: 58%; height: 62%; border: calc(var(--tw) * .09) solid #2d5fa8; border-radius: 2px; box-sizing: border-box; }
+.mj-t.back { background: repeating-linear-gradient(135deg, #2f7a5f 0 4px, #276a52 4px 8px); border-color: #1d5240; }
+.mj-t.last { outline: 3px solid #f2c94c; outline-offset: 0; box-shadow: 0 0 8px #f2c94c; }
+.mj-t.inline { --tw: 20px; margin: 0 2px; }
+
+.mj-info { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; font-size: .92rem; }
+.mj-wall b { font-variant-numeric: tabular-nums; }
+.mj-opps { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.mj-seat { background: radial-gradient(ellipse at 50% 20%, #2f8a5f, #1d6a43 70%); color: #f3efe4; border-radius: 12px; padding: 8px; display: grid; gap: 6px;
+  border: 2px solid transparent; min-width: 0; --tw: 22px; }
+.mj-seat.turn { border-color: #f2c94c; }
+.mj-seat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.mj-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; opacity: .8; }
+.mj-count { font-size: .8rem; opacity: .85; }
+.mj-wind { font-weight: 800; }
+.mj-dealer { background: #c21f2b; color: #fff; border-radius: 6px; padding: 0 5px; font-size: .75rem; }
+.mj-melds { display: flex; flex-wrap: wrap; gap: 6px; }
+.mj-meld { display: inline-flex; gap: 1px; padding: 2px; border-radius: 5px; background: rgba(0,0,0,.25); }
+.mj-disc { display: flex; flex-wrap: wrap; gap: 2px; --tw: 20px; min-height: calc(20px * 1.36); }
+.mj-none { color: #f3efe4aa; font-size: .8rem; }
+.mj-me .mj-seat { --tw: 24px; }
+.mj-hand { overflow-x: auto; padding: 6px 0 2px; }
+.mj-handrow { display: flex; justify-content: center; align-items: flex-end; gap: 2px; padding-top: 10px; min-width: max-content; margin: 0 auto;
+  --tw: clamp(22px, calc((100vw - 48px) / 15.5), 44px); }
+.mj-tb { padding: 0; border: 0; background: none; color: inherit; transition: transform .1s; }
+.mj-tb:disabled { cursor: default; }
+.mj-tb.can { cursor: pointer; }
+.mj-tb.can:hover { transform: translateY(-4px); }
+.mj-tb.picked { transform: translateY(-10px); }
+.mj-tb.picked .mj-t { outline: 3px solid #f2c94c; outline-offset: 1px; }
+.mj-tb.drawn .mj-t { box-shadow: 0 0 0 2px #56ccf2; }
+.mj-gap { width: calc(var(--tw) * .4); flex: none; }
+.mj-chow { display: inline-flex; align-items: center; gap: 2px; }
+.mj-res { display: grid; gap: 8px; }
+.mj-reshand { display: flex; flex-wrap: wrap; gap: 6px 2px; align-items: center; --tw: 24px; }
+.mj-reshand .mj-meld { background: rgba(0,0,0,.12); margin-left: 6px; }
+.mj-faan { max-width: 360px; }
+.mj-faan td:last-child { width: 3em; }
+.mj-scores details summary { cursor: pointer; text-align: left; color: var(--muted); font-size: .85rem; }
+@media (max-width: 420px) {
+  .mj-opps { grid-template-columns: 1fr; }
+  .mj-seat { --tw: 18px; padding: 6px; }
+  .mj-disc { --tw: 17px; }
+  .mj-me .mj-seat { --tw: 20px; }
+  .btn { padding-left: 10px; padding-right: 10px; }
+}

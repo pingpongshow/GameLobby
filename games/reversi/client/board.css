@@ -1,0 +1,30 @@
+/* Reversi: green baize board with black and white discs. */
+.rv { display: grid; gap: 10px; }
+.rv-players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.rv-player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.rv-player.turn { box-shadow: 0 0 0 2px #2f8a5f; }
+.rv-chip { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid #0003; }
+.rv-chip.black { background: #1d1d22; }
+.rv-chip.white { background: #f6f1e7; }
+.rv-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.rv-pname i { font-weight: 400; color: var(--muted); }
+.rv-pname .off { color: #b4442a; }
+.rv-count { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.rv-status { min-height: 2.6em; }
+.rv-wrap { width: min(100%, 70vh, 640px); margin: 0 auto; padding: 10px; border-radius: 14px; background: #173f2c; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.rv-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.rv-sq rect { fill: #2f8a5f; stroke: #1d5a3e; stroke-width: 3; }
+.rv-sq:not(.off) { cursor: pointer; }
+.rv-hint { fill: rgba(246, 241, 231, .45); pointer-events: none; }
+.rv-star { fill: #1d5a3e; pointer-events: none; }
+.rv-disc circle { stroke: rgba(0,0,0,.35); stroke-width: 3; }
+.rv-disc.black circle { fill: #1d1d22; }
+.rv-disc.white circle { fill: #f6f1e7; }
+.rv-lastmark { fill: #e2584a; pointer-events: none; }
+.rv-hints { justify-self: center; }
+.rv-disc > circle { transform-box: fill-box; transform-origin: center; }
+.rv-disc.flip > circle { animation: rv-flip .45s ease-in-out; }
+.rv-disc.drop > circle { animation: rv-drop .25s ease-out; }
+@keyframes rv-flip { 0% { transform: scaleX(1); } 50% { transform: scaleX(.05); } 100% { transform: scaleX(1); } }
+@keyframes rv-drop { from { transform: scale(1.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rv-disc > circle { animation: none !important; } }

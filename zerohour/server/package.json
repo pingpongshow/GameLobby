@@ -1,0 +1,17 @@
+{
+  "name": "game-night-zerohour",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Serves the Zero Hour WebAssembly engine, the user's game files and a virtual LAN relay for Game Night",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "ws": "^8.23.1"
+  },
+  "engines": { "node": ">=20" }
+}

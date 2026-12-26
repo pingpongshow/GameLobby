@@ -1,0 +1,67 @@
+@import url('/games/_lib/cards.css');
+/* Bridge: everything is under .br so it can't leak into other games. */
+.br { --br-red: #c2232f; }
+.br .br-red { color: var(--br-red); }
+.br .felt .br-red { color: #ff8a8a; }
+.br-bar { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: .9rem; }
+.br-vul.on { color: var(--br-red); font-weight: 700; }
+.br .br-tt { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); min-height: 320px; padding: 10px 6px; }
+.br .tt-seat.br-onplay .backs, .br .tt-seat.br-onplay .br-rows { filter: drop-shadow(0 0 6px #f2c94c); }
+.br .plate { font-size: .85rem; }
+.br-tag { display: inline-block; font-size: .7rem; font-style: normal; background: rgba(255,255,255,.18); border-radius: 6px; padding: 0 5px; margin-left: 2px; }
+.br-tag.v { background: #b3202c; }
+.br-tag.d { background: #c9a227; color: #1d1d22; }
+.br .tt-left .plate, .br .tt-right .plate { font-size: .78rem; padding: 3px 6px; }
+/* Dummy and hand diagrams: suit rows of ranks. */
+.br-rows { display: grid; gap: 2px; background: rgba(255,253,248,.95); color: #1d1d22; border-radius: 8px; padding: 4px 6px; min-width: 0; max-width: 100%; }
+.br-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 22px; }
+.br-sym { width: 1.1em; font-size: 1.05rem; text-align: center; }
+.br .br-rows .br-red, .br .felt .br-rows .br-red { color: var(--br-red); }
+.br-rk { font: 700 .9rem Georgia, "Times New Roman", serif; min-width: 1.05em; text-align: center; }
+.br-dc { border: 1px solid #c9c2b2; background: #fffdf8; color: inherit; border-radius: 5px; padding: 2px 3px; min-width: 32px; min-height: 36px; }
+.br-dc.can { cursor: pointer; border-color: #c9a227; box-shadow: 0 0 0 2px #f2c94c88; }
+.br-dc.can:hover { transform: translateY(-2px); }
+.br-dc.dim { opacity: .45; }
+.br-void { opacity: .5; }
+/* Auction table. */
+.br-midauc { background: rgba(0,0,0,.35); border-radius: 10px; padding: 6px; max-width: 100%; overflow-x: auto; }
+.br-auc { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 auto; }
+.br-auc th, .br-auc td { padding: 2px 6px; text-align: center; min-width: 2.2em; font-size: .9rem; }
+.br-auc th { border-bottom: 1px solid currentColor; }
+.br-auc th.vul { color: var(--br-red); }
+.br .felt .br-auc th.vul { color: #ff8a8a; }
+.br-auc th.me { text-decoration: underline; }
+.br-auc .br-now { color: #f2c94c; font-weight: 800; }
+.br-pass { opacity: .75; font-size: .85em; }
+.br-x { color: var(--br-red); }
+.br .felt .br-x { color: #ff8a8a; }
+.br-link { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; padding: 0; font: inherit; }
+/* Bidding box. */
+.br-box { display: grid; gap: 6px; justify-items: center; }
+.br-levels, .br-strains, .br-calls { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.br .br-lv { min-width: 40px; padding-left: 0; padding-right: 0; }
+.br .br-lv.sel { outline: 3px solid #f2c94c; }
+.br .br-st { min-width: 52px; font-size: 1.05rem; }
+.br .br-st.br-red { color: var(--br-red); }
+.br .br-st:disabled, .br .br-lv:disabled, .br .br-dbl:disabled { opacity: .35; }
+.br-ht { text-align: center; }
+/* Score sheet and review. */
+.br-card h3 { margin: 0 0 6px; font-size: 1rem; }
+.br-card summary { cursor: pointer; font-weight: 700; }
+.br .br-sheet td.l, .br .br-sheet th.l { text-align: left; }
+.br .br-sheet th.mine { text-decoration: underline; }
+.br-review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: ". n ." "w c e" ". s ."; gap: 6px; margin-top: 8px; font-size: .85rem; }
+.br-rhN { grid-area: n; } .br-rhS { grid-area: s; } .br-rhE { grid-area: e; } .br-rhW { grid-area: w; } .br-rhC { grid-area: c; align-self: center; text-align: center; }
+.br-rh { min-width: 0; display: grid; gap: 2px; }
+.br-rh .br-rows { border: 1px solid var(--line, #ddd); }
+.br-rhC .br-auc th, .br-rhC .br-auc td { padding: 1px 3px; min-width: 1.6em; font-size: .8rem; }
+@media (max-width: 480px) {
+  .br .br-tt { min-height: 280px; gap: 4px; padding: 8px 4px; }
+  .br-auc th, .br-auc td { padding: 1px 3px; min-width: 1.7em; font-size: .8rem; }
+  .br-rk { font-size: .8rem; }
+  .br-dc { min-width: 30px; min-height: 34px; padding: 1px 2px; }
+  .br .br-lv { min-width: 36px; }
+  .br .br-st { min-width: 46px; }
+  .br-review { font-size: .75rem; }
+}
+.br .tt-left .backs .pc + .pc, .br .tt-right .backs .pc + .pc { margin-left: -20px; }

@@ -1,0 +1,61 @@
+/* Hedgerow board: a garden lawn with clipped hedges. */
+.hr { display: grid; gap: 10px; }
+.hr-players { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.hr-player {
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--pc); min-width: 0;
+}
+.hr-player.turn { box-shadow: 0 0 0 2px var(--pc); }
+.hr-player.resigned { opacity: .5; }
+.hr-swatch { display: inline-flex; }
+.hr-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.hr-pname i { font-weight: 400; color: var(--muted); }
+.hr-pname .off { color: #b4442a; }
+.hr-pscore { font-weight: 700; font-variant-numeric: tabular-nums; }
+.hr-pscore small { font-weight: 400; color: var(--muted); }
+.hr-status { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.hr-msg { flex: 1; }
+
+.hr-boardwrap { width: min(100%, 70vh, 640px); margin: 0 auto; }
+.hr-board { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.hr-rim { fill: #5b4a33; }
+.hr-cell rect:first-child { stroke: rgba(0, 0, 0, .08); stroke-width: 1; }
+.hr-cell.a rect:first-child { fill: #9fca72; }
+.hr-cell.b rect:first-child { fill: #93c066; }
+.hr-own { opacity: .38; pointer-events: none; }
+.hr-cell.pick, .hr-cell.reach { cursor: pointer; }
+.hr-cell.pick:hover rect:first-child, .hr-cell.reach:hover rect:first-child { fill: #c6e39a; }
+.hr-cell.reach rect:first-child { fill: #c0de92; }
+.hr-dot { fill: #fffbe8; opacity: .9; pointer-events: none; }
+
+.hr-hedge rect:first-child { fill: #2f5d27; stroke: #1f4119; stroke-width: 2; }
+.hr-hedge .hr-tint { opacity: .9; }
+.hr-hedge.fresh rect:first-child { fill: #3d7a32; }
+.hr-hedge.preview { opacity: .45; pointer-events: none; }
+.hr-side { cursor: pointer; }
+.hr-side polygon { fill: rgba(255, 255, 255, 0); stroke: rgba(255, 255, 255, .55); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.hr-side:hover polygon { fill: rgba(255, 251, 232, .35); }
+.hr-side:hover .hr-hedge.preview { opacity: .95; }
+
+.hr-piece .hr-halo { fill: transparent; }
+.hr-piece .hr-body { stroke: rgba(0, 0, 0, .35); stroke-width: 3; }
+.hr-piece.mine { cursor: pointer; }
+.hr-piece.mine .hr-halo { fill: rgba(255, 251, 232, .35); }
+.hr-piece.sel .hr-halo { fill: rgba(255, 251, 232, .8); stroke: #fffbe8; stroke-width: 3; }
+.hr-piece.lastmoved .hr-body { stroke: #fffbe8; stroke-width: 5; }
+.hr-piece.resigned { opacity: .45; }
+.hr-ghost { opacity: .3; pointer-events: none; }
+.hr-from { fill: none; stroke-width: 4; stroke-dasharray: 5 5; opacity: .8; pointer-events: none; }
+
+/* Animation frames */
+.hr-piece { transition: transform .18s ease-in-out; }
+.hr-piece > *, .hr-hedge { transform-box: fill-box; transform-origin: center; }
+.hr-piece.dropin > * { animation: hr-drop .32s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes hr-drop { 0% { transform: translateY(-40px) scale(.4); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.hr-hedge.grow.S { animation: hr-grow-x .38s ease-out; }
+.hr-hedge.grow.E { animation: hr-grow-y .38s ease-out; }
+@keyframes hr-grow-x { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes hr-grow-y { from { transform: scaleY(0); } to { transform: none; } }
+.hr-own.newown { animation: hr-fill .65s ease-out; }
+@keyframes hr-fill { from { opacity: 0; } to { opacity: .38; } }
+@media (prefers-reduced-motion: reduce) { .hr-piece, .hr-piece > *, .hr-hedge, .hr-own { transition: none !important; animation: none !important; } }

@@ -1,0 +1,29 @@
+@import url('/games/_lib/cards.css');
+.cb-pegboard { position: relative; background: linear-gradient(#a0703f, #7a5230); border-radius: 14px; padding: 10px 14px 8px; display: grid; gap: 8px; box-shadow: inset 0 2px 0 rgba(255,255,255,.2), 0 4px 12px rgba(0,0,0,.25); color: #fff; }
+.cb-track { display: grid; grid-template-columns: clamp(70px, 22vw, 120px) 1fr 44px; gap: 10px; align-items: center; }
+.cb-tname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: .85rem; }
+.cb-holes { position: relative; height: 14px; border-radius: 7px; background: repeating-linear-gradient(90deg, #5a3a20 0 2px, transparent 2px 8px), #8a5f36; }
+.cb-peg { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); transition: left .4s ease; box-shadow: 0 1px 3px #000; }
+.cb-peg.back { opacity: .45; }
+.cb-track.t0 .cb-peg { background: #56ccf2; }
+.cb-track.t1 .cb-peg { background: #eb5757; }
+.cb-score { text-align: right; font-variant-numeric: tabular-nums; }
+.cb-tickrow { margin-top: -4px; }
+.cb-ticks { position: relative; height: 14px; font-size: 10px; opacity: .8; }
+.cb-ticks span { position: absolute; transform: translateX(-50%); }
+.cb-felt { padding: 14px; display: grid; gap: 12px; justify-items: center; }
+.cb-opp, .cb-me { display: grid; justify-items: center; gap: 6px; }
+.cb-played { display: flex; gap: 4px; min-height: 20px; --cw: 34px; }
+.cb-played .pc { --cw: 34px; }
+.cb-played .pc.dim { opacity: .5; }
+.cb-mid { display: flex; gap: clamp(12px, 4vw, 40px); align-items: flex-start; justify-content: center; flex-wrap: wrap; }
+.cb-spot { display: grid; justify-items: center; gap: 4px; --cw: 52px; font-size: .8rem; }
+.cb-spot > .pc { --cw: 52px; }
+.cb-spot i { opacity: .6; padding: 20px 0; }
+.cb-count b { font-size: 2rem; line-height: 1; }
+.cb-pile { --cw: 34px; gap: 3px; }
+.cb-pile .pc { --cw: 34px; }
+.cb-log { opacity: .8; margin-top: 2px; }
+.cb-show h3 { margin-bottom: 6px; }
+.cb-part { display: grid; grid-template-columns: minmax(90px, 140px) auto 1fr auto; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.cb-starter { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
