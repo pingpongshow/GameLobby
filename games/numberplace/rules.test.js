@@ -32,9 +32,10 @@ const validGrid = (g) => R.UNITS.every((u) => new Set(u.map((i) => g[i])).size =
 test('puzzles: unique, consistent with the solution, levels by technique, fast, repeatable from the seed', () => {
   for (const difficulty of R.LEVELS) {
     for (let seed = 1; seed <= 8; seed++) {
-      const t0 = performance.now();
+      const cpu = process.cpuUsage(); // processor time, so other programs running don't count
       const s = R.createGame(1, { difficulty, seed });
-      assert.ok(performance.now() - t0 < 300, `${difficulty} generated in under 300 ms`);
+      const used = process.cpuUsage(cpu);
+      assert.ok((used.user + used.system) / 1000 < 300, `${difficulty} generated in under 300 ms`);
       assert.ok(validGrid(s.solution));
       s.givens.forEach((g, i) => { if (g) assert.equal(g, s.solution[i]); });
       assert.equal(R.countSolutions(s.givens, 2), 1, 'exactly one solution');
@@ -49,6 +50,23 @@ test('puzzles: unique, consistent with the solution, levels by technique, fast, 
   }
   assert.equal(R.createGame(2, { difficulty: 'bogus' }).difficulty, 'easy');
   assert.throws(() => R.createGame(5));
+});
+
+test('hard is always hard: a slow computer or an unlucky seed never gives an easier puzzle', () => {
+  const needsMore = (s) => !R.logicSolve(s.givens, 1).solved && R.logicSolve(s.givens, 2).solved;
+  // Seed 8714 is unlucky: its first 60 attempts are all too easy.
+  assert.ok(needsMore(R.createGame(1, { difficulty: 'hard', seed: 8714 })), 'unlucky seed');
+  const normal = [1, 2, 3, 4, 5, 6, 7, 8].map((seed) => R.createGame(1, { difficulty: 'hard', seed }).givens);
+  const realNow = Date.now;
+  let clock = 0;
+  Date.now = () => (clock += 1000); // a computer so busy that every look at the clock is a second later
+  try {
+    normal.forEach((givens, i) => {
+      const s = R.createGame(1, { difficulty: 'hard', seed: i + 1 });
+      assert.ok(needsMore(s), `seed ${i + 1} on a slow computer`);
+      assert.deepEqual(s.givens, givens, 'same seed, same puzzle, however busy the computer is');
+    });
+  } finally { Date.now = realNow; }
 });
 
 test('solver helpers: counting, conflicts', () => {

@@ -226,20 +226,16 @@ function carve(s, solution, level) {
   return g;
 }
 
-// A puzzle for the level: { givens, solution }. Hard keeps trying until a puzzle needs more than singles
-// (with a time cap; the last attempt is used if none does, which is rare).
+// A puzzle for the level: { givens, solution }. Hard keeps trying until a puzzle needs more than singles. About one try
+// in eight does and a try takes about 3 ms, so it usually takes 10-50 ms. Tries are counted, not timed: a busy computer
+// must not get an easier puzzle, and a seed must always give the same one. Running out of tries is all but impossible.
+const HARD_TRIES = 250;
 export function makePuzzle(s, level = 'easy') {
-  const t0 = Date.now();
-  let best = null;
-  for (let attempt = 0; attempt < 60; attempt++) {
+  for (let attempt = 1; ; attempt++) {
     const solution = fullGrid(s);
     const givens = carve(s, solution, level);
-    best = { givens, solution };
-    if (level !== 'hard') return best;
-    if (!logicSolve(givens, 1).solved) return best;
-    if (Date.now() - t0 > 250) break;
+    if (level !== 'hard' || attempt >= HARD_TRIES || !logicSolve(givens, 1).solved) return { givens, solution };
   }
-  return best;
 }
 
 export function createGame(players = 1, options = {}, now = Date.now()) {

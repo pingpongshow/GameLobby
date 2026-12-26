@@ -112,6 +112,14 @@ for (const gameId of ['reversi', 'backgammon', 'blackjack', 'roulette', 'holdem'
   });
 }
 
+test('ginrummy: moves out of turn are refused', async () => {
+  const { outOfTurnRefused } = await import('./scenarios.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gamelobby-'));
+  const slow = await startServer({ port: 0, host: '127.0.0.1', dataDir: dir, botDelayMs: 60000, quiet: true });
+  try { await outOfTurnRefused(`http://127.0.0.1:${slow.port}`, 'ginrummy'); }
+  finally { await slow.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('solitaire: starts at once, hides the stock, giving up scores the cards home', async () => {
   const { solitaireGame } = await import('./scenarios.js');
   await solitaireGame(base, log);

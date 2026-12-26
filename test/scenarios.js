@@ -449,13 +449,16 @@ export async function humanWithBots(base, gameId, log = console.log) {
   const me = await new Client(base, { name: `Solo-${Math.random().toString(36).slice(2, 5)}` }).connect({ type: 'lobby', gameId });
   const r = await me.request({ type: 'quickPlay', gameId, bots: G.bots, level: 'normal', options: G.options });
   assert.equal(r.type, 'tableCreated');
+  let hadTurn = false; // has the server told us it's our turn?
+  me.ws.on('message', () => { const t = me.table(r.tableId); if (t && t.currentSeat === t.yourSeat) hadTurn = true; });
   me.send({ type: 'view', view: { type: 'table', tableId: r.tableId } });
   const t0 = await me.waitFor(() => me.table(r.tableId), 'table');
   checkHidden(gameId, t0);
-  // Out of turn and junk are refused.
+  // Out of turn and junk are refused. A quick computer player can finish its turn before our move arrives, which makes
+  // the move a fair one; the server sends the new table state before its reply, so we can tell.
   if (t0.currentSeat !== t0.yourSeat) {
     const bad = await me.request({ type: 'action', tableId: r.tableId, action: { type: 'pass' } });
-    assert.equal(bad.type, 'error');
+    if (bad.type !== 'error') assert.ok(hadTurn, 'a move was accepted out of turn');
   }
   const junk = await me.request({ type: 'action', tableId: r.tableId, action: { type: 'teleport' } });
   assert.equal(junk.type, 'error');
@@ -465,6 +468,23 @@ export async function humanWithBots(base, gameId, log = console.log) {
   checkRanking(t, log);
   await me.close();
   return t;
+}
+
+// Needs a server whose computer players are slow to move, so the turn can't change while we try.
+export async function outOfTurnRefused(base, gameId) {
+  const G = MORE_GAMES[gameId];
+  const me = await new Client(base, { name: 'Hasty' }).connect({ type: 'lobby', gameId });
+  const r = await me.request({ type: 'quickPlay', gameId, bots: G.bots, level: 'normal', options: G.options });
+  me.send({ type: 'view', view: { type: 'table', tableId: r.tableId } });
+  const t = await me.waitFor(() => me.table(r.tableId), 'table');
+  assert.notEqual(t.currentSeat, t.yourSeat, 'a computer player starts');
+  for (const action of [{ type: 'pass' }, { type: 'draw', from: 'discard' }, { type: 'draw', from: 'stock' }]) {
+    const bad = await me.request({ type: 'action', tableId: r.tableId, action });
+    assert.equal(bad.type, 'error', `${action.type} out of turn`);
+    assert.match(bad.message, /not your turn/i);
+  }
+  assert.equal(me.table(r.tableId).view.moves, t.view.moves, 'nothing changed');
+  await me.close();
 }
 
 export async function botsWatch(base, gameId, log = console.log) {
